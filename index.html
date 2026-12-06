@@ -1,0 +1,1400 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>엔진·오일 상담</title>
+<meta name="theme-color" content="#0f1317">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314181d'/%3E%3Cpath d='M32 9c8 11 15 19 15 28a15 15 0 0 1-30 0c0-9 7-17 15-28z' fill='%23f2b33d'/%3E%3Cpath d='M25 39a7 7 0 0 0 7 7' stroke='%23ffffff99' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#0f1317;--panel:rgba(18,23,29,.9);--panel2:rgba(30,37,45,.95);--line:rgba(255,255,255,.12);--txt:#eef2f6;--sub:#a7b2bd;--acc:#f2b33d;--ok:#3fbf7f;--warn:#f2b33d;--bad:#ef5a4c;--top:62px;--rail:196px}
+*{box-sizing:border-box}
+html,body{word-break:keep-all;overflow-wrap:anywhere;margin:0;height:100%;background:var(--bg);color:var(--txt);font-family:Pretendard,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+input,textarea,select{-webkit-user-select:text;user-select:text}
+button{font:inherit;color:inherit;cursor:pointer;border:1px solid var(--line);background:var(--panel2);border-radius:12px;min-height:48px;padding:0 16px;font-size:16px;font-weight:600;touch-action:manipulation}
+button:active{transform:scale(.97)}
+button.acc{background:var(--acc);color:#1b1407;border-color:transparent}
+button.on{background:#f2b33d22;border-color:var(--acc);color:#ffd889}
+button.ghost{background:transparent}
+.hidden{display:none!important}
+#c{position:fixed;inset:0;width:100vw;height:100vh;display:block;touch-action:none}
+#tags{position:fixed;inset:0;pointer-events:none;z-index:2;overflow:hidden}
+.tag{position:absolute;transform:translate(-50%,-120%);background:rgba(10,13,17,.82);border:1px solid var(--line);padding:5px 10px;border-radius:9px;font-size:13px;font-weight:600;white-space:nowrap;transition:background .3s,border-color .3s}
+.tag::after{content:"";position:absolute;left:50%;bottom:-7px;width:2px;height:7px;background:rgba(255,255,255,.5)}
+.tag.on{background:var(--acc);color:#1b1407;border-color:transparent}
+.tag.leak{background:#5a1612e6;border-color:#ef5a4c}
+#top{position:fixed;top:0;left:0;right:0;height:var(--top);display:flex;align-items:center;gap:12px;padding:0 12px;padding-top:env(safe-area-inset-top);background:linear-gradient(#0f1317f2,#0f131700);z-index:6}
+.brand{display:flex;align-items:center;gap:10px;min-width:0;flex:0 1 auto}
+.brand img{width:42px;height:42px;border-radius:10px;object-fit:contain;background:#fff1}
+.brand b{display:block;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:240px}
+.brand small{display:block;color:var(--sub);font-size:13px;white-space:nowrap}
+#views{display:flex;gap:6px;margin:0 auto;background:#0009;padding:5px;border-radius:14px;border:1px solid var(--line)}
+#views button{min-height:44px;padding:0 13px;font-size:15px;border-color:transparent;background:transparent}
+#views button.on{background:var(--acc);color:#1b1407}
+.actions{display:flex;gap:6px}
+.actions button{padding:0 13px}
+#steps{position:fixed;left:12px;top:calc(var(--top) + 12px);width:var(--rail);display:flex;flex-direction:column;gap:7px;z-index:5}
+#steps button{display:flex;align-items:center;gap:10px;text-align:left;min-height:52px;background:var(--panel);font-size:15px}
+#steps button i{font-style:normal;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#ffffff14;font-size:14px;flex:none}
+#steps button.on{border-color:var(--acc);background:#2a2412f0}
+#steps button.on i{background:var(--acc);color:#1b1407}
+#card{position:fixed;left:calc(var(--rail) + 24px);right:16px;bottom:16px;margin:0 auto;max-width:640px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px 18px;z-index:5;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+#card h2{margin:0 0 6px;font-size:19px}
+#card p{margin:4px 0 10px;color:var(--sub);font-size:15px;line-height:1.5}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.slider{width:100%;margin:6px 0 2px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:36px;background:transparent;touch-action:none}
+input[type=range]::-webkit-slider-runnable-track{height:10px;border-radius:6px;background:linear-gradient(90deg,#f2b33d,#7a4a14 55%,#151110)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:32px;height:32px;margin-top:-11px;border-radius:50%;background:#fff;border:3px solid var(--acc);box-shadow:0 2px 8px #0008}
+input[type=range]::-moz-range-track{height:10px;border-radius:6px;background:linear-gradient(90deg,#f2b33d,#7a4a14 55%,#151110)}
+input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:#fff;border:3px solid var(--acc)}
+#rpm::-webkit-slider-runnable-track{background:linear-gradient(90deg,#3fbf7f,#f2b33d 65%,#ef5a4c)}
+#rpm::-moz-range-track{background:linear-gradient(90deg,#3fbf7f,#f2b33d 65%,#ef5a4c)}
+.big{font-size:22px;font-weight:800;color:#fff}
+.note{font-size:12.5px;color:var(--sub)}
+.kmwrap{position:relative}
+.kmmark{position:absolute;top:-4px;height:44px;border-left:2px dashed #fff;pointer-events:none}
+.kmmark span{position:absolute;top:-18px;left:-40px;width:80px;text-align:center;font-size:11.5px;color:#fff}
+.stage{display:flex;gap:12px;align-items:center;background:#0006;border-radius:12px;padding:10px 12px;margin-top:6px}
+.swatch{width:44px;height:44px;border-radius:50%;flex:none;border:2px solid #fff3;box-shadow:inset -6px -8px 14px #0006,inset 4px 5px 8px #fff4}
+.stage b{display:block;font-size:16px}
+.stage span{font-size:14.5px;color:#dfe5ea;line-height:1.45}
+.path{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:14px}
+.path span{padding:7px 10px;border-radius:9px;background:#ffffff12;border:1px solid var(--line);transition:all .3s}
+.path span.on{background:var(--acc);color:#1b1407}
+.path em{font-style:normal;color:var(--sub)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{min-height:42px;font-size:14.5px;padding:0 12px}
+#partPanel{position:fixed;right:16px;top:calc(var(--top) + 12px);width:350px;max-height:calc(100vh - var(--top) - 28px);overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;z-index:7;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+#partPanel h3{margin:0 0 2px;font-size:21px}
+#partPanel .cat{color:var(--acc);font-size:13px;font-weight:700}
+#partPanel dt{margin-top:12px;font-size:13px;color:var(--sub);font-weight:700}
+#partPanel dd{margin:3px 0 0;font-size:15.5px;line-height:1.55}
+#partPanel dd.bad{color:#ffb4ab}
+#partPanel .x{position:absolute;right:10px;top:10px;min-height:40px;width:40px;padding:0;border-radius:50%}
+#badge{position:fixed;left:12px;bottom:12px;font-size:12px;color:var(--sub);background:#0008;padding:5px 9px;border-radius:8px;z-index:4;pointer-events:none}
+#loader{position:fixed;inset:0;display:grid;place-items:center;z-index:3;pointer-events:none;transition:opacity .5s}
+#loader div{background:var(--panel);padding:14px 20px;border-radius:14px;border:1px solid var(--line);font-size:16px}
+.ov{position:fixed;inset:0;background:#05070acc;z-index:20;display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:24px 12px}
+.modal{background:#151b21;border:1px solid var(--line);border-radius:20px;padding:22px;width:100%;max-width:560px;margin:auto;-webkit-user-select:text;user-select:text}
+.modal h2{margin:0 0 4px;font-size:22px}
+.modal p.sub{margin:0 0 14px;color:var(--sub);font-size:14.5px}
+.field{display:block;margin:12px 0}
+.field span{display:block;font-size:14px;color:var(--sub);margin-bottom:6px;font-weight:600}
+.field input,.field textarea,.field select{width:100%;min-height:48px;border-radius:12px;border:1px solid var(--line);background:#0d1115;color:var(--txt);font:inherit;font-size:16px;padding:10px 12px}
+.field textarea{min-height:76px;resize:vertical}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.logoBox{display:flex;gap:12px;align-items:center}
+.logoBox img{width:64px;height:64px;border-radius:12px;object-fit:contain;background:#fff1;border:1px solid var(--line)}
+.btns{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:16px}
+#grade{position:fixed;left:calc(var(--rail) + 24px);right:16px;top:calc(var(--top) + 12px);bottom:16px;z-index:8;overflow:auto;background:rgba(14,18,23,.94);border:1px solid var(--line);border-radius:20px;padding:18px}
+#grade h2{margin:0 0 4px;font-size:21px}
+.gcols{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
+.gcard{background:#ffffff0a;border:1px solid var(--line);border-radius:16px;padding:14px}
+.gcard h3{margin:0;font-size:18px}
+.gcard .eg{font-size:12.5px;color:var(--sub);min-height:18px}
+.gcard svg{width:100%;height:auto;display:block;margin:8px 0;border-radius:10px;background:#0b0e12}
+.bar{margin:9px 0}
+.bar label{display:flex;justify-content:space-between;font-size:13.5px;color:#d6dde3}
+.bar div{height:12px;border-radius:7px;background:#ffffff14;overflow:hidden;margin-top:4px}
+.bar div i{display:block;height:100%;border-radius:7px;background:linear-gradient(90deg,#f2b33d,#ffd889);transition:width 1s}
+.gcard.best{border-color:var(--acc)}
+@keyframes flow{from{transform:translateX(-30px)}to{transform:translateX(240px)}}
+.dot{animation:flow linear infinite}
+#sheetEd .modal,#sheetView .modal{max-width:760px}
+.items{display:grid;gap:8px}
+.item{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;background:#0d1115;border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+.item b{font-size:15.5px}
+.seg3{display:flex;gap:4px}
+.seg3 button{min-height:42px;padding:0 10px;font-size:14px}
+.seg3 button.s0.on{background:#3fbf7f;color:#04140b;border-color:transparent}
+.seg3 button.s1.on{background:#f2b33d;color:#1b1407;border-color:transparent}
+.seg3 button.s2.on{background:#ef5a4c;color:#fff;border-color:transparent}
+.wrow{display:grid;grid-template-columns:1fr 150px 48px;gap:6px;margin:6px 0}
+.wrow input{min-height:48px;border-radius:12px;border:1px solid var(--line);background:#0d1115;color:var(--txt);font:inherit;font-size:16px;padding:0 12px;width:100%}
+.wrow button{padding:0}
+.total{text-align:right;font-size:18px;font-weight:800;margin-top:8px}
+.paper{background:#fff;color:#16191d;border-radius:14px;padding:22px;-webkit-user-select:text;user-select:text}
+.paper .ph{display:flex;gap:14px;align-items:center;border-bottom:3px solid #16191d;padding-bottom:12px}
+.paper .ph img{width:60px;height:60px;object-fit:contain;border-radius:10px}
+.paper .ph h1{margin:0;font-size:23px}
+.paper .ph small{display:block;color:#555;font-size:13px;line-height:1.5}
+.paper h4{margin:16px 0 6px;font-size:15px;color:#333;border-left:4px solid #f2b33d;padding-left:8px}
+.paper table{width:100%;border-collapse:collapse;font-size:14.5px}
+.paper td,.paper th{border-bottom:1px solid #e3e6ea;padding:7px 4px;text-align:left}
+.paper th{color:#666;font-weight:600;font-size:13px}
+.paper .r{text-align:right}
+.pill{display:inline-block;padding:3px 10px;border-radius:20px;font-size:13px;font-weight:700}
+.p0{background:#dff5ea;color:#11623a}.p1{background:#fdf0d2;color:#7a5200}.p2{background:#fde1de;color:#9c2116}
+.igrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:6px}
+.igrid div{display:flex;justify-content:space-between;align-items:center;border:1px solid #e3e6ea;border-radius:10px;padding:7px 9px;font-size:14px}
+.next{background:#fff7e3;border:1px solid #f2d48a;border-radius:12px;padding:12px;font-size:15.5px;margin-top:12px;line-height:1.5}
+.qrbox{display:flex;gap:16px;align-items:center;margin-top:14px;border-top:1px dashed #ccc;padding-top:14px}
+.qrbox .qr{width:180px;height:180px;flex:none;background:#fff}
+.qrbox .qr svg{width:100%;height:100%}
+.warnbox{background:#3a2a0b;border:1px solid #f2b33d;border-radius:12px;padding:10px 12px;font-size:14px;color:#ffe2a3;margin-top:10px;line-height:1.5}
+#waitOv{position:fixed;inset:0;z-index:30;pointer-events:auto}
+#waitCap{position:absolute;left:50%;bottom:6vh;transform:translateX(-50%);max-width:88vw;background:rgba(10,13,17,.86);border:1px solid var(--line);border-radius:22px;padding:18px 30px;font-size:clamp(20px,3vw,40px);font-weight:800;text-align:center;line-height:1.35}
+#waitBrand{position:absolute;left:3vw;top:3vh;display:flex;gap:14px;align-items:center;background:rgba(10,13,17,.7);padding:10px 18px;border-radius:16px;font-size:clamp(16px,2vw,26px);font-weight:800}
+#waitBrand img{height:clamp(36px,5vw,64px);border-radius:10px}
+#waitDots{position:absolute;right:3vw;top:3vh;display:flex;gap:8px}
+#waitDots i{width:14px;height:14px;border-radius:50%;background:#ffffff40}
+#waitDots i.on{background:var(--acc)}
+#waitShop{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,#1d2630,#07090c)}
+#waitShop .card{text-align:center;padding:4vh 5vw}
+#waitShop img{max-height:22vh;max-width:40vw;border-radius:20px;margin-bottom:2vh}
+#waitShop h1{font-size:clamp(34px,6vw,84px);margin:0 0 2vh}
+#waitShop p{font-size:clamp(18px,2.6vw,36px);margin:.6vh 0;color:#dfe6ec}
+#waitShop .cta{font-size:clamp(16px,2.2vw,30px);margin-top:3vh;display:inline-block;background:var(--acc);color:#1b1407;padding:1.4vh 3vw;border-radius:16px;font-weight:800}
+#waitExit{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);font-size:20px;min-height:64px;padding:0 28px}
+#toast{position:fixed;left:50%;top:calc(var(--top) + 16px);transform:translateX(-50%);background:#000d;border:1px solid var(--line);padding:12px 18px;border-radius:12px;z-index:40;font-size:15px;transition:opacity .3s;pointer-events:none}
+.spec table{width:100%;border-collapse:collapse;font-size:14.5px}
+.spec td{padding:8px 4px;border-bottom:1px solid var(--line)}
+.spec td:last-child{text-align:right}
+.est{display:inline-block;margin-left:6px;font-size:11.5px;padding:2px 7px;border-radius:7px;background:#f2b33d33;color:#ffd889;font-weight:700}
+.off{display:inline-block;margin-left:6px;font-size:11.5px;padding:2px 7px;border-radius:7px;background:#3fbf7f33;color:#9ff0c6;font-weight:700}
+body.wait #top,body.wait #steps,body.wait #card,body.wait #partPanel,body.wait #badge{display:none!important}
+body.wait #grade{left:4vw;right:4vw;top:11vh;bottom:25vh;z-index:31;zoom:.86}
+body.wait #gradeClose{display:none}
+body.customer #btnWait,body.customer #btnSettings{display:none}
+@media (max-width:819px){
+  :root{--top:54px}
+  .brand img{width:36px;height:36px}
+  .brand b{font-size:15.5px;max-width:150px}
+  .brand small{font-size:12px}
+  #views{position:fixed;top:calc(var(--top) + env(safe-area-inset-top));left:8px;right:8px;margin:0;overflow-x:auto;justify-content:flex-start;scrollbar-width:none}
+  #views::-webkit-scrollbar{display:none}
+  #views button{flex:none;padding:0 12px;font-size:14.5px}
+  .actions{margin-left:auto}
+  .actions button{padding:0 10px;font-size:14.5px;min-height:44px}
+  #steps{left:0;right:0;top:auto;bottom:0;width:auto;flex-direction:row;overflow-x:auto;padding:8px;padding-bottom:calc(8px + env(safe-area-inset-bottom));background:linear-gradient(#0f131700,#0f1317f0 35%);scrollbar-width:none}
+  #steps::-webkit-scrollbar{display:none}
+  #steps button{flex:none;min-height:48px;font-size:14px;padding:0 12px 0 8px}
+  #card{left:8px;right:8px;bottom:calc(72px + env(safe-area-inset-bottom));padding:12px 14px;max-height:40vh;overflow:auto;border-radius:16px}
+  #card h2{font-size:17px}
+  #card p{font-size:14px;margin:2px 0 8px}
+  #partPanel{left:8px;right:8px;width:auto;top:auto;bottom:calc(72px + env(safe-area-inset-bottom));max-height:58vh}
+  #grade{left:8px;right:8px;top:calc(var(--top) + 60px);bottom:calc(72px + env(safe-area-inset-bottom));padding:14px}
+  .gcols{grid-template-columns:1fr}
+  .two{grid-template-columns:1fr}
+  .wrow{grid-template-columns:1fr 110px 48px}
+  .item{grid-template-columns:1fr}
+  #badge{display:none}
+  .qrbox{flex-direction:column;align-items:flex-start}
+}
+@media print{
+  body{overflow:visible;background:#fff}
+  #c,#tags,#top,#steps,#card,#partPanel,#badge,#loader,.noprint,#toast{display:none!important}
+  #sheetView{position:static;background:#fff;padding:0;display:block!important}
+  #sheetView .modal{background:#fff;border:0;padding:0;max-width:none}
+  .paper{border-radius:0;padding:0}
+}
+</style>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.webgpu.js",
+    "three/webgpu": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.webgpu.js",
+    "three/tsl": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.tsl.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/",
+    "qrcode-generator": "https://cdn.jsdelivr.net/npm/qrcode-generator@2.0.4/dist/qrcode.mjs"
+  }
+}
+</script>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="tags"></div>
+<div id="loader"><div>3D 화면 준비 중…</div></div>
+
+<header id="top">
+  <div class="brand"><img id="brandLogo" alt="" class="hidden"><div><b id="brandName">우리 정비소</b><small id="brandPhone"></small></div></div>
+  <nav id="views">
+    <button data-view="exterior" class="on">외관</button>
+    <button data-view="bay">엔진룸</button>
+    <button data-view="cut">엔진 단면</button>
+    <button data-view="under">하부</button>
+    <button data-view="interior">실내</button>
+  </nav>
+  <div class="actions">
+    <button id="btnSheet">결과지</button>
+    <button id="btnWait">대기실</button>
+    <button id="btnSettings" aria-label="가게 설정">⚙︎</button>
+  </div>
+</header>
+
+<aside id="steps">
+  <button data-step="1" class="on"><i>1</i>외관 보기</button>
+  <button data-step="2"><i>2</i>보닛·엔진 단면</button>
+  <button data-step="3"><i>3</i>오일 순환</button>
+  <button data-step="4"><i>4</i>교환을 미루면?</button>
+  <button data-step="5"><i>5</i>오일 등급 비교</button>
+  <button data-step="6"><i>6</i>하부 보기</button>
+  <button data-step="7"><i>7</i>부품 정보</button>
+</aside>
+
+<section id="card">
+  <div data-card="1">
+    <h2>1. 외관 보기</h2>
+    <p>한 손가락으로 돌리고, 두 손가락으로 확대하세요. X-ray로 차 속을 볼 수 있습니다.</p>
+    <div class="row"><button id="btnXray">X-ray 켜기</button><button id="btnSpec">차량 제원</button></div>
+  </div>
+  <div data-card="2" class="hidden">
+    <h2>2. 보닛 열기 → 엔진 단면</h2>
+    <p>엔진을 반으로 잘라 피스톤·크랭크·캠이 움직이는 모습을 보여 줍니다.</p>
+    <div class="row"><button id="btnHood">보닛 닫기</button><button id="btnCut" class="acc">엔진 반으로 자르기</button><button id="btnSound">🔈 소리 켜기</button></div>
+    <div class="slider"><div class="row" style="justify-content:space-between"><span>엔진 회전수</span><span class="big" id="rpmVal">750 rpm</span></div>
+    <input id="rpm" type="range" min="750" max="6000" step="50" value="750" aria-label="엔진 회전수"></div>
+    <div class="note">화면 움직임은 실제의 1/30 속도(슬로 모션)입니다. 소리는 회전수를 나타내는 합성음입니다.</div>
+  </div>
+  <div data-card="3" class="hidden">
+    <h2>3. 오일 순환</h2>
+    <p>오일은 엔진이 도는 동안 쉬지 않고 이렇게 돕니다.</p>
+    <div class="path" id="oilPath"><span>오일팬</span><em>→</em><span>오일펌프</span><em>→</em><span>오일필터</span><em>→</em><span>메인 갤러리</span><em>→</em><span>크랭크·캠</span><em>→</em><span>다시 오일팬</span></div>
+  </div>
+  <div data-card="4" class="hidden">
+    <h2>4. 교환을 미루면?</h2>
+    <div class="row" style="justify-content:space-between"><span>오일 교환 후 주행거리</span><span class="big" id="kmVal">0 km</span></div>
+    <div class="kmwrap"><input id="km" type="range" min="0" max="15000" step="250" value="0" aria-label="교환 후 주행거리"><div class="kmmark" id="kmMark"><span id="kmMarkTxt">가게 권장</span></div></div>
+    <div class="stage"><div class="swatch" id="swatch"></div><div><b id="stTitle">새 오일</b><span id="stText"></span></div></div>
+    <div class="note" style="margin-top:6px">잦은 단거리·정체 등 가혹 조건을 가정한 설명용 예시입니다. 실제 상태는 차량과 운전 습관에 따라 다릅니다.</div>
+  </div>
+  <div data-card="5" class="hidden">
+    <h2>5. 오일 등급 비교</h2>
+    <p>같은 엔진이라도 오일 등급에 따라 보호 성능과 교환 주기가 달라집니다.</p>
+    <div class="row"><button id="btnGrade" class="acc">비교표 열기</button></div>
+  </div>
+  <div data-card="6" class="hidden">
+    <h2>6. 하부 보기 (리프트)</h2>
+    <p>차를 리프트에 올린 시점입니다. 빨간 점이 누유를 자주 확인하는 곳입니다.</p>
+    <div class="chips"><button data-focus="pan">오일팬</button><button data-focus="plug">드레인 플러그</button><button data-focus="filter">오일필터</button><button data-focus="seal">리어 씰</button><button data-focus="whole">전체</button></div>
+  </div>
+  <div data-card="7" class="hidden">
+    <h2>7. 부품 정보</h2>
+    <p>화면의 부품을 누르거나 아래에서 고르세요.</p>
+    <div class="chips" id="partChips"></div>
+  </div>
+</section>
+
+<aside id="partPanel" class="hidden">
+  <button class="x" id="partClose" aria-label="닫기">✕</button>
+  <div class="cat" id="pCat"></div>
+  <h3 id="pName"></h3>
+  <dl>
+    <dt>하는 일</dt><dd id="pRole"></dd>
+    <dt>점검·교환 시기</dt><dd id="pWhen"></dd>
+    <dt>방치하면</dt><dd id="pRisk" class="bad"></dd>
+  </dl>
+</aside>
+
+<div id="badge"></div>
+
+<!-- 오일 등급 비교 -->
+<section id="grade" class="hidden">
+  <div class="row" style="justify-content:space-between;align-items:flex-start">
+    <div><h2>오일 등급 비교</h2><div class="note">막대와 수치는 이해를 돕기 위한 <b>예시</b>입니다. 실제 성능·교환 주기는 제품과 정비 지침에 따릅니다.</div></div>
+    <button id="gradeClose" class="noprint">닫기</button>
+  </div>
+  <div class="gcols" id="gcols"></div>
+</section>
+
+<!-- 가게 설정 -->
+<div id="setup" class="ov hidden">
+  <div class="modal">
+    <h2>우리 가게 설정</h2>
+    <p class="sub">입력한 내용은 이 기기의 브라우저에만 저장되며, 화면 상단·결과지·대기실 모드에 표시됩니다.</p>
+    <label class="field"><span>상호 *</span><input id="sName" maxlength="40" placeholder="예: 바른카정비"></label>
+    <div class="field"><span>로고 이미지</span><div class="logoBox"><img id="sLogoPrev" alt="" class="hidden"><input id="sLogo" type="file" accept="image/*" style="min-height:auto;padding:8px"><button id="sLogoDel" class="ghost hidden">지우기</button></div></div>
+    <div class="two">
+      <label class="field"><span>전화번호</span><input id="sPhone" inputmode="tel" maxlength="20" placeholder="02-123-4567"></label>
+      <label class="field"><span>영업시간</span><input id="sHours" maxlength="40" placeholder="평일 09:00–19:00"></label>
+    </div>
+    <label class="field"><span>주소</span><input id="sAddr" maxlength="80" placeholder="서울시 ○○구 ○○로 12"></label>
+    <div class="two">
+      <label class="field"><span>권장 엔진오일 교환 주기 (km)</span><input id="sKm" type="number" min="1000" max="30000" step="500"></label>
+      <label class="field"><span>또는 (개월)</span><input id="sMon" type="number" min="1" max="24"></label>
+    </div>
+    <label class="field"><span>화질</span><select id="sQuality"><option value="auto">자동 (권장)</option><option value="0">낮음</option><option value="1">보통</option><option value="2">높음</option></select></label>
+    <label class="field"><span>결과지 링크 주소 (선택) — 이 파일을 올린 공개 주소</span><input id="sUrl" inputmode="url" placeholder="https://… (비워 두면 지금 주소를 사용)"></label>
+    <div class="btns"><button id="sLater" class="ghost">나중에</button><button id="sSave" class="acc">저장</button></div>
+  </div>
+</div>
+
+<!-- 차량 제원 -->
+<div id="specModal" class="ov hidden">
+  <div class="modal spec">
+    <h2>차량 제원 — 현대 아반떼 (CN7) 1.6 가솔린</h2>
+    <p class="sub"><span class="off">공식</span> 현대자동차 ‘더 뉴 아반떼’ 카탈로그 제원 · <span class="est">추정</span> 공식 자료로 확인하지 못해 3D 모델에 추정값을 쓴 항목</p>
+    <table>
+      <tr><td>전장</td><td>4,710 mm<span class="off">공식</span></td></tr>
+      <tr><td>전폭</td><td>1,825 mm<span class="off">공식</span></td></tr>
+      <tr><td>전고</td><td>1,420 mm<span class="off">공식</span></td></tr>
+      <tr><td>휠베이스(축간거리)</td><td>2,720 mm<span class="off">공식</span></td></tr>
+      <tr><td>윤거 앞 / 뒤 (17인치)</td><td>1,579 / 1,590 mm<span class="off">공식</span></td></tr>
+      <tr><td>엔진 형식</td><td>Smartstream G1.6 (직렬 4기통)<span class="off">공식</span></td></tr>
+      <tr><td>배기량</td><td>1,598 cc<span class="off">공식</span></td></tr>
+      <tr><td>최고 출력 / 최대 토크</td><td>123 PS/6,300rpm · 15.7 kgf·m/4,500rpm<span class="off">공식</span></td></tr>
+      <tr><td>보어 × 스트로크</td><td>75.6 × 89.0 mm<span class="est">추정</span></td></tr>
+      <tr><td>커넥팅 로드 길이</td><td>136.5 mm<span class="est">추정</span></td></tr>
+      <tr><td>앞 / 뒤 오버행</td><td>930 / 1,060 mm<span class="est">추정</span></td></tr>
+      <tr><td>타이어</td><td>225/45R17<span class="est">추정</span></td></tr>
+      <tr><td>공회전 회전수</td><td>약 750 rpm<span class="est">추정</span></td></tr>
+      <tr><td>차체·엔진룸 모양</td><td>단순화한 형태<span class="est">추정</span></td></tr>
+    </table>
+    <div class="btns"><button id="specClose" class="acc">닫기</button></div>
+  </div>
+</div>
+
+<!-- 결과지 입력 -->
+<div id="sheetEd" class="ov hidden">
+  <div class="modal">
+    <div class="row" style="justify-content:space-between"><h2>상담 결과지</h2><button id="edNew" class="ghost">새 상담</button></div>
+    <p class="sub">점검 상태를 고르고 권장 작업과 예상 비용을 입력하세요. 고른 항목만 결과지에 나옵니다.</p>
+    <div class="two">
+      <label class="field"><span>차종</span><input id="eModel" maxlength="40"></label>
+      <label class="field"><span>차량 번호</span><input id="ePlate" maxlength="12" placeholder="12가 3456"></label>
+      <label class="field"><span>현재 주행거리 (km)</span><input id="eKm" type="number" min="0" max="999999" placeholder="45000"></label>
+      <label class="field"><span>고객 이름 (선택)</span><input id="eCust" maxlength="20"></label>
+    </div>
+    <h3 style="margin:16px 0 8px">점검 항목</h3>
+    <div class="items" id="eItems"></div>
+    <h3 style="margin:18px 0 6px">권장 작업과 예상 비용</h3>
+    <div class="chips" id="eQuick"></div>
+    <div id="eWorks"></div>
+    <button id="eAddWork" class="ghost" style="margin-top:4px">+ 작업 직접 추가</button>
+    <div class="total" id="eTotal">합계 0원</div>
+    <div class="two">
+      <label class="field"><span>월 평균 주행거리 (km)</span><input id="eMonthly" type="number" min="100" max="10000" value="1200"></label>
+      <label class="field"><span>다음 교환 주기 (km)</span><input id="eInterval" type="number" min="1000" max="30000" step="500"></label>
+    </div>
+    <label class="field"><span>정비사 메모 (선택)</span><textarea id="eMemo" maxlength="300"></textarea></label>
+    <div class="btns"><button id="edClose" class="ghost">닫기</button><button id="edMake" class="acc">결과지 만들기</button></div>
+  </div>
+</div>
+
+<!-- 결과지 보기 -->
+<div id="sheetView" class="ov hidden">
+  <div class="modal">
+    <div class="paper" id="paper"></div>
+    <div class="noprint" id="shareArea">
+      <div id="linkWarn" class="warnbox hidden"></div>
+      <div class="btns">
+        <button id="svEdit" class="ghost">수정</button>
+        <button id="svPrint" class="ghost">인쇄</button>
+        <button id="svShare">공유하기 (카카오톡 등)</button>
+        <button id="svCopy" class="acc">링크 복사</button>
+        <button id="svClose">닫기</button>
+      </div>
+    </div>
+    <div class="noprint hidden" id="custArea">
+      <div class="btns"><a id="cTel" class="hidden"><button class="acc">전화 걸기</button></a><button id="c3d">엔진 3D로 보기</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- 대기실 모드 -->
+<div id="waitOv" class="hidden">
+  <div id="waitBrand"><img id="wLogo" alt="" class="hidden"><span id="wName"></span></div>
+  <div id="waitDots"><i></i><i></i><i></i><i></i><i></i></div>
+  <div id="waitCap"></div>
+  <div id="waitShop" class="hidden"><div class="card"><img id="wsLogo" alt="" class="hidden"><h1 id="wsName"></h1><p id="wsPhone"></p><p id="wsAddr"></p><p id="wsHours"></p><div class="cta">엔진오일 점검은 카운터에 말씀해 주세요</div></div></div>
+  <button id="waitExit" class="acc hidden">대기실 모드 끝내기</button>
+</div>
+
+<div id="toast" style="opacity:0"></div>
+
+<script type="module">
+import * as THREE from 'three/webgpu';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+/* ───────────── 기본 데이터 ───────────── */
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = n => Number(n || 0).toLocaleString('ko-KR');
+const DEFAULT_PUBLIC_URL = '';
+const SPEC = { L:4.710, W:1.825, H:1.420, WB:2.720, TF:1.579, TR:1.590, TIRE_R:0.317 };
+
+const SHOP_KEY = 'oilConsult.shop.v1', PRICE_KEY = 'oilConsult.prices.v1', DRAFT_KEY = 'oilConsult.draft.v1';
+const defaultShop = { name:'', logo:'', phone:'', address:'', hours:'', intervalKm:7500, intervalMonths:6, publicUrl:'', quality:'auto', done:false };
+function loadJSON(k, d){ try { return { ...d, ...JSON.parse(localStorage.getItem(k) || '{}') }; } catch { return { ...d }; } }
+let shop = loadJSON(SHOP_KEY, defaultShop);
+let viewShop = shop;               // 고객 링크로 열면 링크 안의 가게 정보
+const saveShop = () => { try { localStorage.setItem(SHOP_KEY, JSON.stringify(shop)); } catch (e) { toast('저장 공간이 부족합니다. 로고를 더 작은 이미지로 바꿔 주세요.'); } };
+
+const PARTS = {
+  engineOil:{cat:'엔진오일', name:'엔진오일', role:'금속 부품 사이에 얇은 막을 만들어 마찰과 열을 줄이고, 찌꺼기를 씻어 내며 녹을 막습니다.', when:()=>`가게 권장: ${fmt(shop.intervalKm)}km 또는 ${shop.intervalMonths}개월 중 먼저 오는 때. 오일 양은 수시로 확인.`, risk:'윤활막이 얇아져 마모·소음이 늘고, 슬러지로 통로가 막히면 엔진이 크게 손상될 수 있습니다.'},
+  block:{cat:'엔진', name:'엔진 블록', role:'실린더(피스톤이 오르내리는 통)와 크랭크샤프트를 품은 엔진의 몸통입니다.', when:'오일·냉각수 누유, 이상 소음이 있을 때 점검.', risk:'과열이나 윤활 부족이 이어지면 실린더 벽이 긁혀 압축이 떨어지고 오일을 태우게 됩니다.'},
+  head:{cat:'엔진', name:'실린더 헤드', role:'연소실 윗부분으로 밸브·캠샤프트·점화 플러그가 달려 있습니다.', when:'헤드 커버 개스킷 누유, 냉각수 감소 시 점검.', risk:'과열로 헤드가 휘거나 개스킷이 손상되면 냉각수가 섞이고 수리비가 커집니다.'},
+  piston:{cat:'엔진 내부', name:'피스톤', role:'연료가 터지는 힘을 받아 아래로 밀리며 엔진을 돌립니다. 링이 압축과 오일을 막아 줍니다.', when:'오일 소모가 늘거나 출력이 떨어질 때 점검.', risk:'윤활 부족 시 링이 굳거나 실린더 벽이 긁혀 오일이 타고 출력이 떨어집니다.'},
+  conrod:{cat:'엔진 내부', name:'커넥팅 로드', role:'피스톤의 오르내림을 크랭크샤프트의 회전으로 바꿔 줍니다.', when:'엔진 하부에서 ‘딱딱’ 소리가 나면 즉시 점검.', risk:'베어링 윤활이 끊기면 소착(눌어붙음)되어 엔진이 멈출 수 있습니다.'},
+  crank:{cat:'엔진 내부', name:'크랭크샤프트', role:'네 개 피스톤의 힘을 모아 회전력으로 만들어 바퀴 쪽으로 보냅니다.', when:'오일 압력 경고등, 하부 소음이 있을 때 점검.', risk:'메인 베어링이 닳으면 오일 압력이 떨어지고 큰 수리(엔진 교체)로 이어질 수 있습니다.'},
+  cam:{cat:'엔진 내부', name:'캠샤프트', role:'크랭크 절반 속도로 돌며 정확한 순간에 밸브를 열고 닫습니다.', when:'엔진 윗부분 ‘틱틱’ 소리, 오일 교환 지연 시 점검.', risk:'오일이 가장 늦게 도달하는 곳이라 슬러지가 쌓이면 캠과 태핏이 먼저 닳습니다.'},
+  valve:{cat:'엔진 내부', name:'밸브', role:'흡기 밸브는 공기를 들이고, 배기 밸브는 탄 가스를 내보냅니다. 기통마다 4개.', when:'시동 꺼짐·출력 저하·이상 소음 시 점검.', risk:'카본이 쌓이거나 밀착이 나빠지면 압축이 새고 떨림·연비 악화가 생깁니다.'},
+  sparkPlug:{cat:'점화', name:'점화 플러그', role:'압축된 혼합기에 불꽃을 튀겨 폭발을 일으킵니다.', when:'정비 지침서 주기에 맞춰 점검·교환.', risk:'불꽃이 약해지면 떨림, 시동 불량, 연비 저하가 생깁니다.'},
+  oilPan:{cat:'윤활', name:'오일팬', role:'엔진 맨 아래에서 엔진오일을 모아 담아 두는 통입니다.', when:'하부 점검 때 가스켓 누유, 찍힘 확인.', risk:'누유를 방치하면 오일이 줄어 엔진 손상, 바닥 얼룩이 생깁니다.'},
+  oilPump:{cat:'윤활', name:'오일펌프', role:'크랭크샤프트 힘으로 돌며 오일팬의 오일을 엔진 곳곳으로 밀어 올립니다.', when:'오일 압력 경고등이 켜지면 즉시 점검.', risk:'슬러지로 흡입구가 막히면 오일 압력이 떨어져 엔진 전체가 위험해집니다.'},
+  oilFilter:{cat:'윤활', name:'오일필터', role:'오일 속 쇳가루와 찌꺼기를 걸러 깨끗한 오일만 엔진으로 보냅니다.', when:'엔진오일 교환 때 함께 교환.', risk:'막히면 걸러지지 않은 오일이 돌아(우회) 마모가 빨라집니다.'},
+  drainPlug:{cat:'윤활', name:'드레인 플러그', role:'오일팬 바닥의 마개입니다. 오일 교환 때 이것을 풀어 헌 오일을 뺍니다.', when:'오일 교환마다 와셔 교환과 조임 확인.', risk:'와셔가 낡거나 덜 조이면 한 방울씩 새어 오일이 부족해집니다.'},
+  dipstick:{cat:'윤활', name:'오일 게이지(딥스틱)', role:'엔진오일 양과 색을 직접 확인하는 막대입니다.', when:'한 달에 한 번, 평지에서 시동을 끄고 확인.', risk:'오일이 적은 채로 달리면 윤활 부족으로 엔진이 상합니다.'},
+  radiator:{cat:'냉각', name:'라디에이터', role:'엔진을 돌고 온 뜨거운 냉각수를 바람으로 식힙니다.', when:'냉각수 양·누수, 핀 막힘을 정기 점검.', risk:'냉각이 부족하면 엔진이 과열되어 헤드 손상 등 큰 고장이 납니다.'},
+  coolant:{cat:'냉각', name:'냉각수 보조 탱크', role:'냉각수 양을 확인하고 보충하는 통입니다.', when:'MIN–MAX 사이인지 수시 확인. 교환 주기는 정비 지침서 기준.', risk:'냉각수가 부족하면 과열, 겨울철 동결 위험이 있습니다.'},
+  battery:{cat:'전기', name:'배터리', role:'시동을 걸고 전기 장치에 전원을 공급합니다.', when:'보통 3~5년, 시동이 약해지면 전압 점검.', risk:'갑자기 방전되어 시동이 걸리지 않을 수 있습니다.'},
+  airFilter:{cat:'흡기', name:'에어필터', role:'엔진에 들어가는 공기의 먼지를 거릅니다.', when:'오일 교환 때 상태 확인, 막히면 교환.', risk:'막히면 공기가 부족해 출력·연비가 떨어지고, 찢어지면 먼지가 엔진을 깎습니다.'},
+  brakeFluid:{cat:'제동', name:'브레이크액 탱크', role:'페달 힘을 바퀴의 브레이크로 전달하는 액체를 담습니다.', when:'수분 함량 정기 점검, 정비 지침서 주기로 교환.', risk:'수분이 차면 끓는점이 낮아져 브레이크가 밀릴 수 있습니다.'},
+  transmission:{cat:'구동', name:'변속기', role:'엔진 힘을 속도에 맞게 바꿔 바퀴로 보냅니다.', when:'변속 충격·누유 시 점검.', risk:'오일 누유·과열이 이어지면 변속 불량이 생깁니다.'},
+  exhaust:{cat:'배기', name:'배기관·촉매·머플러', role:'배기가스를 정화하고 소리를 줄여 뒤로 내보냅니다.', when:'하부 점검 때 부식·고정 고무 상태 확인.', risk:'구멍이 나면 소음이 커지고 배기가스가 실내로 들어올 수 있습니다.'},
+  suspension:{cat:'하체', name:'서스펜션(쇼크업소버·스프링)', role:'노면 충격을 흡수해 승차감과 접지력을 지켜 줍니다.', when:'오일 누유, 출렁임, 소음 시 점검.', risk:'제동 거리가 늘고 타이어가 고르지 않게 닳습니다.'},
+  brake:{cat:'제동', name:'브레이크(디스크·캘리퍼)', role:'패드가 디스크를 잡아 차를 세웁니다.', when:'패드 두께·디스크 상태 정기 점검.', risk:'패드가 다 닳으면 쇠끼리 갈려 디스크까지 교체해야 하고 제동력이 떨어집니다.'},
+  tire:{cat:'하체', name:'타이어', role:'차의 무게를 받치고 노면을 잡습니다.', when:'공기압 월 1회, 마모 한계선 확인.', risk:'마모·저압이면 빗길 제동이 크게 나빠집니다.'},
+};
+const PART_ORDER = ['engineOil','oilFilter','oilPump','oilPan','drainPlug','dipstick','piston','conrod','crank','cam','valve','sparkPlug','block','head','radiator','coolant','battery','airFilter','brakeFluid','transmission','exhaust','suspension','brake','tire'];
+
+const STAGES = [
+  { max:3000,  title:'새 오일',        text:'맑은 황금색 오일이 두꺼운 윤활막을 만들어 금속끼리 닿지 않게 보호합니다.' },
+  { max:6000,  title:'정상 사용',      text:'열과 시간이 지나며 첨가제가 조금씩 줄고 색이 진해집니다.' },
+  { max:9000,  title:'교환 시기',      text:'점도가 떨어지고 연소 찌꺼기가 섞여 오일이 갈색으로 변합니다.' },
+  { max:12000, title:'교환 지연',      text:'윤활막이 얇아져 금속끼리 닿기 시작합니다. 마찰열이 늘어납니다.' },
+  { max:1e9,   title:'심한 지연 — 위험', text:'슬러지가 통로를 막아 오일이 잘 돌지 않고, 엔진 마모·손상 위험이 커집니다.' },
+];
+const stageOf = km => STAGES.find(s => km < s.max) || STAGES[STAGES.length-1];
+const OIL_STOPS = [[0,'#e8b53c'],[3500,'#c98d22'],[7000,'#7d4a16'],[10000,'#3e2410'],[13000,'#151110'],[15000,'#0c0a09']];
+function oilColorAt(km){ for (let i=1;i<OIL_STOPS.length;i++){ const [k1,c1]=OIL_STOPS[i-1],[k2,c2]=OIL_STOPS[i]; if (km<=k2){ return new THREE.Color(c1).lerp(new THREE.Color(c2),(km-k1)/(k2-k1)); } } return new THREE.Color('#0c0a09'); }
+const smooth = (a,b,x) => { const t=Math.min(1,Math.max(0,(x-a)/(b-a))); return t*t*(3-2*t); };
+
+const GRADES = [
+  { name:'일반 광유', eg:'', cold:38, hot:42, film:40, km:5000, kmTxt:'약 5,000km', color:'#c98d22' },
+  { name:'합성유', eg:'', cold:72, hot:74, film:72, km:10000, kmTxt:'약 7,500~10,000km', color:'#e0a52c' },
+  { name:'고급 합성유', eg:'예: 아랄·BG 등 고급 제품군', cold:90, hot:92, film:90, km:15000, kmTxt:'약 10,000~15,000km', color:'#f6c75a', best:true },
+];
+const CHECK_ITEMS = ['엔진오일','오일필터','에어필터','에어컨 필터','냉각수','브레이크액','브레이크 패드','배터리','타이어','와이퍼','누유'];
+const QUICK_WORKS = ['엔진오일 교환','오일필터 교환','에어필터 교환','에어컨 필터 교환','냉각수 보충·교환','브레이크액 교환','브레이크 패드 교환','배터리 교환','와이퍼 교환'];
+const STATE_TXT = ['양호','주의','교체 권장'];
+
+/* ───────────── 공통 UI ───────────── */
+let toastT;
+function toast(msg){ const t=$('#toast'); t.textContent=msg; t.style.opacity=1; clearTimeout(toastT); toastT=setTimeout(()=>t.style.opacity=0,2600); }
+function renderBrand(){
+  const s = viewShop;
+  $('#brandName').textContent = s.name || '우리 정비소';
+  $('#brandPhone').textContent = [s.phone, s.hours].filter(Boolean).join(' · ');
+  const img = $('#brandLogo'); if (s.logo){ img.src=s.logo; img.classList.remove('hidden'); } else img.classList.add('hidden');
+  document.title = (s.name ? s.name+' · ' : '') + '엔진·오일 상담';
+  const pct = Math.min(1, (shop.intervalKm||7500)/15000)*100;
+  $('#kmMark').style.left = `calc(${pct}% + ${(0.5 - pct/100)*32}px)`;
+  $('#kmMarkTxt').textContent = `권장 ${fmt(shop.intervalKm)}km`;
+}
+
+/* ───────────── 렌더러 ───────────── */
+const params = new URLSearchParams(location.search);
+const canvas = $('#c');
+let renderer, backendName = '';
+async function makeRenderer(){
+  const forceWebGL = params.has('webgl') || !navigator.gpu;
+  let r = new THREE.WebGPURenderer({ canvas, antialias:true, forceWebGL });
+  try { await r.init(); }
+  catch (e){ console.warn('WebGPU 초기화 실패, WebGL로 전환', e); try { r.dispose(); } catch {} r = new THREE.WebGPURenderer({ canvas, antialias:true, forceWebGL:true }); await r.init(); }
+  backendName = r.backend && r.backend.isWebGPUBackend ? 'WebGPU' : 'WebGL';
+  r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.05;
+  r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFShadowMap;
+  r.setSize(innerWidth, innerHeight);
+  return r;
+}
+
+/* ───────────── 장면 ───────────── */
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x1a1f25);
+scene.fog = new THREE.Fog(0x1a1f25, 16, 34);
+const camera = new THREE.PerspectiveCamera(42, innerWidth/innerHeight, 0.02, 80);
+camera.position.set(5.4, 2.1, 5.2);
+let controls;
+const V2 = (x,y) => new THREE.Vector2(x,y), V3 = (x,y,z) => new THREE.Vector3(x,y,z);
+
+function std(color, metalness=0.1, roughness=0.6, extra={}){ return new THREE.MeshStandardMaterial({ color, metalness, roughness, ...extra }); }
+const M = {
+  paint: new THREE.MeshPhysicalMaterial({ color:0x24384c, metalness:0.6, roughness:0.3, clearcoat:1, clearcoatRoughness:0.03 }),
+  glass: new THREE.MeshPhysicalMaterial({ color:0x0a0f15, metalness:0.2, roughness:0.03, transparent:true, opacity:0.55, clearcoat:1 }),
+  btrim: std(0x0f1113, 0.3, 0.45),
+  lamp: std(0xffffff, 0.2, 0.15, { emissive:0xdfe9ff, emissiveIntensity:1.6 }),
+  tail: std(0x5a0606, 0.2, 0.2, { emissive:0xff1a10, emissiveIntensity:0.9 }),
+  plate: std(0xe8eaec, 0.1, 0.5),
+  inner: std(0x1d2024, 0.0, 0.85),
+  dash: std(0x0e0f11, 0.0, 0.8),
+  seat: std(0x2a2d31, 0.0, 0.9),
+  screen: std(0x05080c, 0.2, 0.2, { emissive:0x0f2c4a, emissiveIntensity:0.9 }),
+  alu: std(0xb8bec5, 0.85, 0.36),
+  alu2: std(0x9ea5ad, 0.8, 0.45),
+  iron: std(0x5d6268, 0.75, 0.5),
+  steel: std(0xa5adb5, 0.95, 0.24),
+  chrome: std(0xe2e6ea, 1, 0.1),
+  cut: std(0xc54a2f, 0.35, 0.45),
+  black: std(0x15171a, 0.35, 0.55),
+  plastic: std(0x1b1d20, 0.05, 0.7),
+  rubber: std(0x151515, 0.0, 0.88),
+  rim: std(0xc8ccd0, 0.95, 0.22),
+  disc: std(0x7d8186, 0.9, 0.35),
+  caliper: std(0x8d1f1c, 0.4, 0.35),
+  copper: std(0xb87333, 0.9, 0.3),
+  filter: std(0x173d7a, 0.4, 0.35),
+  yellow: std(0xf2c230, 0.2, 0.4),
+  orange: std(0xf07a1a, 0.2, 0.45),
+  under: std(0x2a2c2f, 0.2, 0.85),
+  exhaust: std(0x7e7a74, 0.85, 0.45),
+  spring: std(0x2d5fa8, 0.6, 0.35),
+  liftc: std(0x33507a, 0.4, 0.45),
+  coolant: new THREE.MeshPhysicalMaterial({ color:0xf3f3f0, roughness:0.2, transparent:true, opacity:0.7 }),
+};
+// 마찰(빨간 표시)이 들어가는 재질
+M.journal = M.steel.clone(); M.lobe = M.steel.clone(); M.liner = std(0xc9ced3, 0.9, 0.2, { side:THREE.DoubleSide }); M.piston = std(0xd3d7db, 0.8, 0.3);
+const HEAT_MATS = [M.journal, M.lobe, M.liner, M.piston];
+M.oil = new THREE.MeshPhysicalMaterial({ color:0xe8b53c, roughness:0.06, metalness:0.0, clearcoat:1, clearcoatRoughness:0.02, transparent:true, opacity:0.86 });
+M.particle = std(0xe8b53c, 0.1, 0.25, { emissive:0xe8b53c, emissiveIntensity:0.35 });
+M.passage = new THREE.MeshStandardMaterial({ color:0xe8b53c, transparent:true, opacity:0.22, roughness:0.3, depthWrite:false });
+M.sludge = std(0x14100c, 0.0, 0.95);
+M.glow = new THREE.MeshBasicMaterial({ color:0xffa040, transparent:true, opacity:0, blending:THREE.AdditiveBlending, depthWrite:false });
+M.leak = new THREE.MeshBasicMaterial({ color:0xff3b2f, transparent:true, opacity:0.9 });
+const BODY_MATS = ['paint','glass','btrim','lamp','tail','plate','inner','dash','seat','screen'].map(k => M[k]);
+BODY_MATS.forEach(m => { m.userData.baseOpacity = m.opacity; m.userData.baseTransparent = m.transparent; });
+
+function mesh(geo, mat, part){ const m = new THREE.Mesh(geo, mat); if (part) m.userData.part = part; return m; }
+function boxMM(x0,x1,y0,y1,z0,z1,mat,part){ const m = mesh(new THREE.BoxGeometry(x1-x0,y1-y0,z1-z0), mat, part); m.position.set((x0+x1)/2,(y0+y1)/2,(z0+z1)/2); return m; }
+const CUTBOX = [M.cut, M.alu, M.alu, M.alu, M.alu, M.alu];
+function cutBox(x0,x1,y0,y1,z0,z1,part,base=M.alu){ const mats=[M.cut,base,base,base,base,base]; return boxMM(x0,x1,y0,y1,z0,z1,mats,part); }
+function cylZ(r, len, mat, seg=24, part){ const g = new THREE.CylinderGeometry(r, r, len, seg); g.rotateX(Math.PI/2); return mesh(g, mat, part); }
+function cylX(r, len, mat, seg=24, part){ const g = new THREE.CylinderGeometry(r, r, len, seg); g.rotateZ(Math.PI/2); return mesh(g, mat, part); }
+function rod(a, b, r, mat, part, seg=12){ const d = new THREE.Vector3().subVectors(b,a); const g = new THREE.CylinderGeometry(r,r,d.length(),seg); const m = mesh(g, mat, part); m.position.copy(a).addScaledVector(d,0.5); m.quaternion.setFromUnitVectors(V3(0,1,0), d.normalize()); return m; }
+function tube(points, r, mat, part, seg=64, closed=false){ const c = new THREE.CatmullRomCurve3(points, closed, 'centripetal'); return mesh(new THREE.TubeGeometry(c, seg, r, 10, closed), mat, part); }
+function helix(r, h, turns, wire, mat, part){ const pts=[]; const n=turns*24; for(let i=0;i<=n;i++){ const a=i/24*Math.PI*2; pts.push(V3(Math.cos(a)*r, i/n*h, Math.sin(a)*r)); } return mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), n*2, wire, 6), mat, part); }
+function extrude(shape, depth, bevelT, bevelS, mat, part, curve=24){ const g = new THREE.ExtrudeGeometry(shape, { depth, bevelEnabled:bevelT>0, bevelThickness:bevelT, bevelSize:bevelS, bevelSegments:5, curveSegments:curve }); g.translate(0,0,-depth/2); g.computeVertexNormals(); return mesh(g, mat, part); }
+function canvasTex(w, h, draw, repeat){ const c=document.createElement('canvas'); c.width=w; c.height=h; draw(c.getContext('2d'), w, h); const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; if(repeat){ t.wrapS=t.wrapT=THREE.RepeatWrapping; t.repeat.set(repeat,repeat); } t.anisotropy=4; return t; }
+
+/* ───────────── 정비소 ───────────── */
+let dirLight;
+function buildGarage(){
+  scene.add(new THREE.HemisphereLight(0xe4ecf7, 0x3b3631, 0.55));
+  dirLight = new THREE.DirectionalLight(0xfff4e6, 1.9);
+  dirLight.position.set(3.5, 7.5, 4.0); dirLight.castShadow = true;
+  dirLight.shadow.mapSize.set(2048, 2048); const sc = dirLight.shadow.camera; sc.left=-4.5; sc.right=4.5; sc.top=4.5; sc.bottom=-4.5; sc.near=1; sc.far=20; dirLight.shadow.bias=-0.0004; dirLight.shadow.normalBias=0.02;
+  scene.add(dirLight);
+  const fill = new THREE.PointLight(0xcfe0ff, 6, 9, 2); fill.position.set(-3, 2.6, 2.5); scene.add(fill);
+  const floorTex = canvasTex(512, 512, (g,w,h) => { g.fillStyle='#5b5f63'; g.fillRect(0,0,w,h); for(let i=0;i<5000;i++){ g.fillStyle=`rgba(${Math.random()<.5?255:0},${Math.random()<.5?255:0},${Math.random()<.5?255:0},0.05)`; g.fillRect(Math.random()*w,Math.random()*h,2,2);} g.strokeStyle='#45494d'; g.lineWidth=4; g.strokeRect(0,0,w,h); }, 14);
+  const floor = mesh(new THREE.PlaneGeometry(28, 28), new THREE.MeshStandardMaterial({ map:floorTex, roughness:0.38, metalness:0.05 }));
+  floor.rotation.x = -Math.PI/2; floor.receiveShadow = true; scene.add(floor);
+  // 리프트 작업 구역 표시선
+  const line = new THREE.MeshStandardMaterial({ color:0xd8b23a, roughness:0.6 });
+  [[-3.2,0,6.4,0.08],[3.2,0,6.4,0.08]].forEach(([x,z,l,w])=>{ const m=mesh(new THREE.PlaneGeometry(w,l),line); m.rotation.x=-Math.PI/2; m.rotation.z=Math.PI/2; m.position.set(0,0.002,x*0.75); m.scale.set(1,1.4,1); scene.add(m); });
+  const wallTex = canvasTex(512, 256, (g,w,h)=>{ g.fillStyle='#c9ccd0'; g.fillRect(0,0,w,h); g.fillStyle='#2f3a46'; g.fillRect(0,h*0.62,w,h*0.38); g.fillStyle='#f2b33d'; g.fillRect(0,h*0.6,w,8); g.strokeStyle='#b5b9be'; for(let x=0;x<w;x+=64){ g.beginPath(); g.moveTo(x,0); g.lineTo(x,h*0.6); g.stroke(); } });
+  wallTex.wrapS = THREE.RepeatWrapping; wallTex.repeat.set(4,1);
+  const wallM = new THREE.MeshStandardMaterial({ map:wallTex, roughness:0.85 });
+  const back = mesh(new THREE.PlaneGeometry(28, 6), wallM); back.position.set(0,3,-7.5); scene.add(back);
+  const side = mesh(new THREE.PlaneGeometry(28, 6), wallM); side.position.set(-9,3,0); side.rotation.y=Math.PI/2; scene.add(side);
+  // 천장 조명(발광 띠)
+  const lampM = new THREE.MeshBasicMaterial({ color:0xf4f8ff });
+  for (const x of [-2.4, 0, 2.4]) { const l = mesh(new THREE.BoxGeometry(3.2,0.05,0.18), lampM); l.position.set(x*0.9, 4.4, 0); scene.add(l); }
+  // 공구함·타이어 랙
+  const red = std(0xa3221d, 0.5, 0.4);
+  const chest = boxMM(-8.6,-7.9,0,1.05,-3.4,-1.6,red); scene.add(chest);
+  for(let i=0;i<5;i++){ const d=boxMM(-7.92,-7.9,0.12+i*0.18,0.26+i*0.18,-3.3,-1.7,M.chrome); scene.add(d); }
+  for(let i=0;i<4;i++){ const t = mesh(new THREE.TorusGeometry(0.29,0.11,12,28), M.rubber); t.position.set(-8.55,0.4+i*0.0,2.0+i*0.45); t.rotation.y=Math.PI/2; scene.add(t); }
+  // 리프트 기둥
+  for (const z of [-1.65, 1.65]){ const p = boxMM(-0.13,0.13,0,2.9,z-0.13,z+0.13,M.liftc); scene.add(p); const base=boxMM(-0.3,0.3,0,0.04,z-0.3,z+0.3,M.iron); scene.add(base); }
+  const top = boxMM(-0.1,0.1,2.8,2.9,-1.65,1.65,M.liftc); scene.add(top);
+}
+const liftArms = new THREE.Group();
+function buildLiftArms(){
+  for (const z of [-1.65, 1.65]) for (const x of [-0.95, 0.95]){
+    const a = rod(V3(0, 0.12, z), V3(x, 0.12, Math.sign(z)*0.62), 0.035, M.iron); liftArms.add(a);
+    const pad = cylX(0.06, 0.03, M.rubber); pad.rotation.z=0; pad.geometry.rotateZ(Math.PI/2); pad.position.set(x, 0.17, Math.sign(z)*0.62); liftArms.add(pad);
+  }
+  scene.add(liftArms);
+}
+
+/* ───────────── 차량 ───────────── */
+const car = new THREE.Group(); scene.add(car);
+const body = new THREE.Group(); car.add(body);
+const bayExtras = new THREE.Group(); car.add(bayExtras);
+const chassis = new THREE.Group(); car.add(chassis);
+const engine = new THREE.Group(); car.add(engine);
+const hoodPivot = new THREE.Group();
+const AX = SPEC.WB/2;   // 앞 차축 x
+const EP = V3(1.60, 0.40, 0.12);  // 엔진(크랭크 중심) 위치
+
+function buildBody(){
+  const W = SPEC.W;
+  // 객실·트렁크 아래 차체
+  const s = new THREE.Shape();
+  s.moveTo(0.95,0.22); s.lineTo(0.95,0.915);
+  s.splineThru([V2(0.2,0.93), V2(-0.8,0.955), V2(-1.70,0.985)]);
+  s.lineTo(-1.80,0.99); s.splineThru([V2(-2.1,0.985), V2(-2.30,0.95)]);
+  s.lineTo(-2.39,0.87); s.lineTo(-2.42,0.62); s.lineTo(-2.38,0.38); s.lineTo(-2.30,0.30);
+  s.lineTo(-1.76,0.30); s.absarc(-AX,0.317,0.40,Math.PI+0.042,-0.042,true);
+  s.lineTo(-0.90,0.22); s.lineTo(0.95,0.22);
+  const lower = extrude(s, W-0.12, 0.06, 0.05, M.paint); body.add(lower);
+  // 앞 펜더(좌우)
+  const f = new THREE.Shape();
+  f.moveTo(0.95,0.22); f.lineTo(0.95,0.915); f.splineThru([V2(1.5,0.875), V2(2.0,0.80), V2(2.22,0.73)]);
+  f.lineTo(2.30,0.66); f.lineTo(2.34,0.48); f.lineTo(2.30,0.30); f.lineTo(1.76,0.30);
+  f.absarc(AX,0.317,0.40,-0.042,Math.PI+0.042,false); f.lineTo(0.95,0.22);
+  for (const sgn of [-1,1]){ const fm = extrude(f, 0.10, 0.04, 0.03, M.paint); fm.position.z = sgn*(W/2-0.09); body.add(fm); }
+  // 앞 범퍼 가운데
+  const fa = new THREE.Shape(); fa.moveTo(2.02,0.30); fa.lineTo(2.30,0.30); fa.lineTo(2.34,0.48); fa.lineTo(2.30,0.66); fa.lineTo(2.22,0.73); fa.lineTo(2.02,0.74); fa.lineTo(2.02,0.30);
+  body.add(extrude(fa, W-0.38, 0.03, 0.02, M.paint));
+  body.add(boxMM(0.94,1.08,0.86,0.925,-0.76,0.76,M.btrim));   // 카울
+  // 그릴·램프·번호판
+  body.add(boxMM(2.31,2.345,0.33,0.56,-0.62,0.62,M.btrim));
+  for (const z of [-0.6,0.6]) body.add(boxMM(2.20,2.31,0.645,0.69,z-0.16,z+0.16,M.lamp));
+  body.add(boxMM(2.27,2.30,0.70,0.712,-0.55,0.55,M.lamp));
+  body.add(boxMM(2.335,2.35,0.37,0.48,-0.26,0.26,M.plate));
+  for (const z of [-0.6,0.6]) body.add(boxMM(-2.42,-2.37,0.82,0.88,z-0.17,z+0.17,M.tail));
+  body.add(boxMM(-2.405,-2.39,0.86,0.875,-0.45,0.45,M.tail));
+  body.add(boxMM(-2.45,-2.43,0.55,0.66,-0.26,0.26,M.plate));
+  // 유리 + 지붕
+  const g = new THREE.Shape(); g.moveTo(1.06,0.915); g.splineThru([V2(0.62,1.12), V2(0.22,1.33)]); g.splineThru([V2(-0.3,1.402), V2(-0.75,1.39)]); g.splineThru([V2(-1.25,1.22), V2(-1.72,0.99)]); g.lineTo(1.06,0.92);
+  body.add(extrude(g, W-0.62, 0.10, 0.02, M.glass));
+  const r = new THREE.Shape(); r.moveTo(0.22,1.336); r.splineThru([V2(-0.3,1.408), V2(-0.75,1.396), V2(-0.98,1.355)]); r.lineTo(-0.98,1.345); r.splineThru([V2(-0.75,1.386), V2(-0.3,1.398), V2(0.22,1.326)]); r.lineTo(0.22,1.336);
+  const roof = extrude(r, W-0.66, 0.08, 0.008, M.paint); roof.position.y = 0.006; body.add(roof);
+  for (const sgn of [-1,1]){
+    body.add(rod(V3(1.04,0.93,sgn*0.69), V3(0.22,1.335,sgn*0.60), 0.032, M.paint));
+    body.add(rod(V3(-0.10,0.95,sgn*0.71), V3(-0.13,1.39,sgn*0.60), 0.035, M.btrim));
+    body.add(rod(V3(-1.58,1.02,sgn*0.70), V3(-0.98,1.35,sgn*0.59), 0.05, M.paint));
+    const mir = boxMM(0.86,0.98,0.95,1.04,sgn*0.9,sgn*1.0,M.paint); if (sgn<0){ mir.position.z = -0.99; } body.add(mir);
+    body.add(boxMM(-0.6,0.5,0.86,0.875,sgn*0.915-0.005,sgn*0.915+0.005,M.btrim)); // 도어 선
+  }
+  // 보닛
+  const h = new THREE.Shape(); h.moveTo(1.06,0.918); h.splineThru([V2(1.5,0.88), V2(2.0,0.805), V2(2.21,0.738)]); h.lineTo(2.21,0.715); h.splineThru([V2(2.0,0.783), V2(1.5,0.858), V2(1.06,0.895)]); h.lineTo(1.06,0.918);
+  const hood = extrude(h, W-0.42, 0.012, 0.01, M.paint); hood.geometry.translate(-1.06,-0.918,0);
+  hoodPivot.position.set(1.06,0.918,0); hoodPivot.add(hood); body.add(hoodPivot);
+  // 실내
+  const inter = new THREE.Group(); body.add(inter);
+  inter.add(boxMM(-1.6,0.95,0.24,0.28,-0.8,0.8,M.inner));
+  inter.add(boxMM(0.70,1.02,0.62,0.885,-0.80,0.80,M.dash));
+  inter.add(boxMM(0.64,0.72,0.80,0.86,-0.75,0.75,M.btrim));
+  for (const sgn of [-1,1]) inter.add(boxMM(-1.55,0.92,0.30,0.92,sgn*0.80-0.02,sgn*0.80+0.02,M.inner));
+  inter.add(boxMM(-1.3,0.62,1.32,1.34,-0.66,0.66,M.seat));
+  const sw = mesh(new THREE.TorusGeometry(0.185,0.02,12,40), M.btrim); sw.position.set(0.50,1.0,-0.37); sw.rotation.y=Math.PI/2; sw.rotation.x=0; sw.rotateOnAxis(V3(0,0,1),0); sw.rotation.z=0.42; inter.add(sw);
+  inter.add(rod(V3(0.50,1.0,-0.37), V3(0.76,0.86,-0.37), 0.025, M.btrim));
+  const hubS = cylX(0.05,0.03,M.btrim,20); hubS.position.set(0.495,1.002,-0.37); inter.add(hubS);
+  const scr = boxMM(0.78,0.80,0.89,1.05,-0.30,0.25,M.screen); inter.add(scr);
+  for (const z of [-0.37,0.37]){ inter.add(boxMM(-0.25,0.25,0.30,0.44,z-0.25,z+0.25,M.seat)); const b=boxMM(-0.06,0.06,0.44,1.08,z-0.24,z+0.24,M.seat); b.position.x=-0.27; b.rotation.z=0.22; inter.add(b); }
+  inter.add(boxMM(-1.15,-0.65,0.30,0.45,-0.68,0.68,M.seat)); const rb=boxMM(-0.06,0.06,0.45,1.02,-0.68,0.68,M.seat); rb.position.x=-1.18; rb.rotation.z=0.24; inter.add(rb);
+}
+
+function wheel(x, z, front){
+  const g = new THREE.Group(); g.position.set(x, SPEC.TIRE_R, z);
+  const prof = [V2(0.216,-0.100),V2(0.262,-0.112),V2(0.300,-0.110),V2(0.315,-0.085),V2(0.317,0),V2(0.315,0.085),V2(0.300,0.110),V2(0.262,0.112),V2(0.216,0.100)];
+  const tg = new THREE.LatheGeometry(prof, 48); tg.rotateX(Math.PI/2);
+  g.add(mesh(tg, M.rubber, 'tire'));
+  const side = Math.sign(z);
+  const rimFace = cylZ(0.205, 0.02, M.rim, 36, 'tire'); rimFace.position.z = side*0.075; g.add(rimFace);
+  const barrel = new THREE.CylinderGeometry(0.212,0.212,0.2,36,1,true); barrel.rotateX(Math.PI/2); g.add(mesh(barrel, M.alu2, 'tire'));
+  for (let i=0;i<5;i++){ const sp = boxMM(-0.02,0.02,0.04,0.2,-0.012,0.012,M.rim,'tire'); const pv=new THREE.Group(); pv.rotation.z=i*Math.PI*2/5; sp.position.z=side*0.09; pv.add(sp); g.add(pv); }
+  const hub = cylZ(0.05,0.03,M.btrim,20,'tire'); hub.position.z=side*0.095; g.add(hub);
+  const disc = cylZ(front?0.15:0.14, 0.024, M.disc, 36, 'brake'); disc.position.z = side*0.02; g.add(disc);
+  const cal = boxMM(-0.06,0.06,0.1,0.19,-0.03,0.03,M.caliper,'brake'); cal.position.set(-0.08,0.11,side*0.02); cal.rotation.z=0.6; g.add(cal);
+  chassis.add(g); return g;
+}
+function buildChassis(){
+  wheel(AX, SPEC.TF/2, true); wheel(AX, -SPEC.TF/2, true); wheel(-AX, SPEC.TR/2, false); wheel(-AX, -SPEC.TR/2, false);
+  chassis.add(boxMM(-2.25,0.95,0.27,0.30,-0.78,0.78,M.under));
+  chassis.add(boxMM(1.08,1.38,0.20,0.26,-0.52,0.52,M.iron,'suspension'));
+  // 앞 맥퍼슨 스트럿
+  for (const sgn of [-1,1]){
+    const zw = sgn*0.68;
+    chassis.add(rod(V3(AX,0.30,zw), V3(AX-0.03,0.84,sgn*0.58), 0.03, M.black, 'suspension'));
+    const sp = helix(0.06, 0.26, 6, 0.008, M.spring, 'suspension'); sp.position.set(AX-0.02,0.55,sgn*0.615); sp.rotation.x = sgn*0.17; chassis.add(sp);
+    chassis.add(rod(V3(AX,0.24,zw), V3(1.25,0.24,sgn*0.38), 0.022, M.iron, 'suspension'));
+    chassis.add(rod(V3(-AX,0.30,sgn*0.62), V3(-AX,0.66,sgn*0.56), 0.026, M.black, 'suspension'));
+    const rs = helix(0.065, 0.20, 5, 0.008, M.spring, 'suspension'); rs.position.set(-AX+0.18,0.30,sgn*0.52); chassis.add(rs);
+    chassis.add(rod(V3(-AX,0.30,sgn*0.62), V3(-0.9,0.32,sgn*0.52), 0.03, M.iron, 'suspension'));
+  }
+  chassis.add(boxMM(-AX+0.08,-AX+0.24,0.31,0.37,-0.66,0.66,M.iron,'suspension'));   // 토션빔
+  // 배기
+  const exPts = [V3(1.38,0.42,0.12), V3(1.30,0.30,0.08), V3(1.15,0.215,0.02), V3(0.6,0.215,0.0), V3(-0.4,0.215,0.0), V3(-1.1,0.215,-0.12), V3(-1.6,0.22,-0.38), V3(-1.95,0.24,-0.42)];
+  chassis.add(tube(exPts, 0.026, M.exhaust, 'exhaust', 80));
+  const cat = cylX(0.055, 0.32, M.exhaust, 24, 'exhaust'); cat.position.set(0.85,0.215,0.0); chassis.add(cat);
+  const mid = cylX(0.07, 0.42, M.exhaust, 24, 'exhaust'); mid.position.set(-0.35,0.215,0.0); mid.scale.set(1,0.7,1.25); chassis.add(mid);
+  const muf = cylX(0.10, 0.42, M.exhaust, 28, 'exhaust'); muf.position.set(-2.08,0.27,-0.42); muf.scale.set(1,0.7,1.6); chassis.add(muf);
+  const tip = cylX(0.032, 0.18, M.chrome, 20, 'exhaust'); tip.position.set(-2.36,0.26,-0.50); chassis.add(tip);
+  // 엔진룸 부품
+  const rad = new THREE.Group(); bayExtras.add(rad);
+  const finTex = canvasTex(256,128,(g2,w,h)=>{ g2.fillStyle='#2a2e33'; g2.fillRect(0,0,w,h); g2.strokeStyle='#5a6067'; for(let x=0;x<w;x+=4){ g2.beginPath(); g2.moveTo(x,0); g2.lineTo(x,h); g2.stroke(); } for(let y=0;y<h;y+=16){ g2.fillStyle='#1b1e22'; g2.fillRect(0,y,w,3);} });
+  const finM = std(0xffffff, 0.6, 0.5, { map:finTex });
+  rad.add(boxMM(2.04,2.08,0.36,0.70,-0.34,0.34,[finM,finM,M.black,M.black,M.black,M.black],'radiator'));
+  for (const z of [-0.37,0.37]) rad.add(boxMM(2.035,2.085,0.34,0.72,z-0.035,z+0.035,M.plastic,'radiator'));
+  bayExtras.add(tube([V3(2.04,0.66,0.30), V3(1.92,0.72,0.30), V3(1.82,0.74,0.24), V3(1.76,0.72,0.20)], 0.022, M.rubber, 'radiator', 30));
+  bayExtras.add(tube([V3(2.04,0.40,-0.30), V3(1.9,0.36,-0.15), V3(1.80,0.40,0.05)], 0.022, M.rubber, 'radiator', 30));
+  bayExtras.add(boxMM(1.90,2.0,0.60,0.74,0.40,0.52,M.coolant,'coolant'));
+  const cap = cylZ(0.022,0.02,M.yellow,16,'coolant'); cap.geometry.rotateX(Math.PI/2); cap.position.set(1.95,0.75,0.46); bayExtras.add(cap);
+  // 배터리
+  bayExtras.add(boxMM(1.55,1.82,0.62,0.79,-0.76,-0.56,M.black,'battery'));
+  for (const [z,c] of [[-0.72,0xc81e1e],[-0.60,0x222222]]){ const t=cylZ(0.016,0.03,std(c,0.3,0.4),12,'battery'); t.geometry.rotateX(Math.PI/2); t.position.set(1.76,0.80,z); bayExtras.add(t); }
+  // 에어필터 박스
+  bayExtras.add(boxMM(1.72,2.00,0.60,0.77,0.55,0.80,M.plastic,'airFilter'));
+  bayExtras.add(tube([V3(1.72,0.70,0.60), V3(1.55,0.70,0.48), V3(1.42,0.66,0.30)], 0.04, M.rubber, 'airFilter', 24));
+  // 브레이크액 탱크
+  bayExtras.add(boxMM(1.08,1.20,0.76,0.86,-0.62,-0.50,M.coolant,'brakeFluid'));
+  const bc = cylZ(0.025,0.02,M.yellow,16,'brakeFluid'); bc.geometry.rotateX(Math.PI/2); bc.position.set(1.14,0.875,-0.56); bayExtras.add(bc);
+  // 변속기
+  chassis.add(boxMM(1.44,1.80,0.26,0.60,-0.56,-0.15,M.alu2,'transmission'));
+  for (const sgn of [-1,1]) chassis.add(rod(V3(1.56,0.32,sgn*0.2), V3(AX,SPEC.TIRE_R,sgn*0.66), 0.018, M.black, 'transmission'));
+}
+
+/* ───────────── 엔진 ───────────── */
+const ENG = { B:0.0756, S:0.089, r:0.0445, L:0.1365, zc:[-0.129,-0.043,0.043,0.129], zj:[-0.172,-0.086,0,0.086,0.172], phase:[0,Math.PI,Math.PI,0], off:[0,540,180,360] };
+const covers = [];        // 단면에서 숨길 덮개
+const pistons = [], rods = [], valves = [], lobes = [], glows = [];
+let crankGroup, pumpGear, camSprockets = [], crankSprocket;
+function buildEngine(){
+  engine.position.copy(EP);
+  const R = ENG.B/2, zc = ENG.zc;
+  const addCover = m => { covers.push(m); engine.add(m); return m; };
+  // 블록(뒤쪽 절반 + 자른 면)
+  engine.add(cutBox(-0.15,0,-0.07,0.212,-0.24,-(0.129+R+0.002),'block'));
+  engine.add(cutBox(-0.15,0,-0.07,0.212,0.129+R+0.002,0.24,'block'));
+  for (let i=0;i<3;i++) engine.add(cutBox(-0.15,0,0.06,0.212,zc[i]+R+0.001,zc[i+1]-R-0.001,'block'));
+  engine.add(boxMM(-0.15,-0.04,0.06,0.212,-0.17,0.17,M.alu,'block'));
+  engine.add(boxMM(-0.15,-0.10,-0.07,0.06,-0.17,0.17,M.alu,'block'));
+  for (const z of ENG.zj) engine.add(cutBox(-0.10,0,-0.07,-0.028,z-0.009,z+0.009,'block'));
+  for (const z of zc){ const lg = new THREE.CylinderGeometry(R+0.001,R+0.001,0.152,32,1,true,Math.PI,Math.PI); const l = mesh(lg, M.liner, 'block'); l.position.set(0,0.136,z); engine.add(l); }
+  addCover(boxMM(0,0.15,-0.07,0.212,-0.24,0.24,M.alu,'block'));
+  // 헤드
+  engine.add(cutBox(-0.15,0,0.212,0.226,-0.24,0.24,'head'));
+  engine.add(boxMM(-0.15,-0.07,0.226,0.33,-0.24,0.24,M.alu,'head'));
+  for (const sgn of [-1,1]) engine.add(cutBox(-0.07,0,0.226,0.33,sgn>0?0.215:-0.24,sgn>0?0.24:-0.215,'head'));
+  addCover(boxMM(-0.07,0.15,0.226,0.33,-0.24,0.24,M.alu,'head'));
+  const vc = addCover(boxMM(-0.14,0.14,0.33,0.385,-0.235,0.235,M.black,'head'));
+  const oilCap = cylZ(0.024,0.02,M.yellow,20,'engineOil'); oilCap.geometry.rotateX(Math.PI/2); oilCap.position.set(0.06,0.395,0.12); addCover(oilCap);
+  for (const z of zc) addCover(boxMM(-0.02,0.02,0.37,0.41,z-0.02,z+0.02,M.plastic,'sparkPlug'));
+  // 흡기 매니폴드(덮개로 취급)
+  for (const z of zc) addCover(tube([V3(0.15,0.28,z), V3(0.21,0.29,z), V3(0.26,0.24,z*0.8), V3(0.27,0.18,z*0.6)], 0.018, M.plastic, 'head', 20));
+  addCover(boxMM(0.24,0.31,0.10,0.20,-0.18,0.18,M.plastic,'head'));
+  // 배기 매니폴드(뒤)
+  for (const z of zc) engine.add(tube([V3(-0.15,0.27,z), V3(-0.20,0.25,z), V3(-0.23,0.14,z*0.5), V3(-0.22,0.05,0.0)], 0.017, M.exhaust, 'exhaust', 20));
+  // 타이밍 커버
+  addCover(boxMM(-0.15,0.15,-0.07,0.36,0.243,0.268,M.alu2,'head'));
+  // 오일팬
+  engine.add(cutBox(-0.14,0,-0.222,-0.212,-0.22,0.22,'oilPan',M.alu2));
+  engine.add(cutBox(-0.14,-0.128,-0.222,-0.07,-0.22,0.22,'oilPan',M.alu2));
+  for (const sgn of [-1,1]) engine.add(cutBox(-0.14,0,-0.222,-0.07,sgn>0?0.21:-0.22,sgn>0?0.22:-0.21,'oilPan',M.alu2));
+  addCover(boxMM(0,0.14,-0.222,-0.07,-0.22,0.22,M.alu2,'oilPan'));
+  const oilBox = boxMM(-0.128,0.128,-0.212,-0.165,-0.21,0.21,M.oil,'engineOil'); oilBox.userData.isOil = true; engine.add(oilBox);
+  // 드레인 플러그
+  const plug = new THREE.Mesh(new THREE.CylinderGeometry(0.012,0.012,0.012,6), M.steel); plug.userData.part='drainPlug'; plug.position.set(0.06,-0.229,0.12); engine.add(plug);
+  const wash = new THREE.Mesh(new THREE.CylinderGeometry(0.016,0.016,0.003,20), M.copper); wash.userData.part='drainPlug'; wash.position.set(0.06,-0.2235,0.12); engine.add(wash);
+  // 오일필터
+  const flt = cylX(0.038, 0.09, M.filter, 28, 'oilFilter'); flt.position.set(0.195,-0.01,0.10); engine.add(flt);
+  const fb = cylX(0.03, 0.03, M.alu2, 20, 'oilFilter'); fb.position.set(0.16,-0.01,0.10); engine.add(fb);
+  // 딥스틱
+  addCover(rod(V3(0.12,0.06,-0.20), V3(0.17,0.42,-0.20), 0.006, M.steel, 'dipstick'));
+  const ring = mesh(new THREE.TorusGeometry(0.018,0.006,8,20), M.orange, 'dipstick'); ring.position.set(0.17,0.44,-0.20); addCover(ring);
+  // 오일펌프 + 흡입관
+  engine.add(boxMM(-0.03,0.07,-0.07,-0.025,0.228,0.25,M.alu2,'oilPump'));
+  pumpGear = cylZ(0.018,0.012,M.steel,8,'oilPump'); pumpGear.position.set(0.02,-0.048,0.254); engine.add(pumpGear);
+  engine.add(tube([V3(0.0,-0.205,0.14), V3(0.0,-0.18,0.19), V3(0.01,-0.10,0.225), V3(0.02,-0.06,0.235)], 0.008, M.steel, 'oilPump', 24));
+  const screen = cylZ(0.022,0.006,M.steel,16,'oilPump'); screen.geometry.rotateX(Math.PI/2); screen.position.set(0,-0.205,0.14); engine.add(screen);
+
+  // 크랭크샤프트
+  crankGroup = new THREE.Group(); engine.add(crankGroup);
+  for (const z of ENG.zj){ const j = cylZ(0.026,0.022,M.journal,24,'crank'); j.position.z=z; crankGroup.add(j); }
+  zc.forEach((z,i) => {
+    const ph = ENG.phase[i], px = ENG.r*Math.sin(ph), py = ENG.r*Math.cos(ph);
+    const p = cylZ(0.022,0.026,M.journal,24,'crank'); p.position.set(px,py,z); crankGroup.add(p);
+    for (const dz of [-0.019,0.019]){
+      const web = new THREE.Group(); web.rotation.z = -ph; web.position.z = z+dz;
+      const wb = boxMM(-0.024,0.024,-0.01,ENG.r+0.012,-0.006,0.006,M.iron,'crank'); web.add(wb);
+      const cwG = new THREE.CylinderGeometry(0.058,0.058,0.012,24,1,false,Math.PI/2,Math.PI); cwG.rotateX(Math.PI/2); const cw = mesh(cwG, M.iron, 'crank'); web.add(cw);
+      crankGroup.add(web);
+    }
+  });
+  const fly = cylZ(0.135,0.016,M.iron,40,'crank'); fly.position.z=-0.255; crankGroup.add(fly);
+  crankSprocket = cylZ(0.022,0.012,M.steel,18,'crank'); crankSprocket.position.z=0.255; crankGroup.add(crankSprocket);
+  const pul = cylZ(0.065,0.02,M.black,32,'crank'); pul.position.z=0.29; crankGroup.add(pul);
+
+  // 피스톤·커넥팅 로드
+  zc.forEach((z,i) => {
+    const pg = new THREE.Group(); pg.position.z = z;
+    pg.add(mesh(new THREE.CylinderGeometry(R-0.0008,R-0.0008,0.05,32), M.piston, 'piston'));
+    for (const y of [0.016,0.008,0.0]){ const rg = mesh(new THREE.TorusGeometry(R-0.0006,0.0014,6,32), M.black, 'piston'); rg.rotation.x=Math.PI/2; rg.position.y=y; pg.add(rg); }
+    const pin = cylZ(0.009,0.05,M.steel,12,'piston'); pin.position.y=-0.005; pg.add(pin);
+    engine.add(pg); pistons.push(pg);
+    const rg = new THREE.Group(); rg.position.z = z;
+    rg.add(boxMM(-0.009,0.009,0.02,ENG.L-0.012,-0.007,0.007,M.steel,'conrod'));
+    const big = cylZ(0.032,0.016,M.steel,24,'conrod'); rg.add(big);
+    const sm = cylZ(0.014,0.016,M.steel,16,'conrod'); sm.position.y = ENG.L; rg.add(sm);
+    engine.add(rg); rods.push(rg);
+    const gl = mesh(new THREE.SphereGeometry(0.03,16,10), M.glow.clone()); gl.position.set(0,0.222,z); gl.scale.set(1,0.45,1); engine.add(gl); glows.push(gl);
+    const sp = cylZ(0.004,0.03,M.steel,8,'sparkPlug'); sp.geometry.rotateX(Math.PI/2); sp.position.set(0,0.245,z); engine.add(sp);
+  });
+  // 캠샤프트 + 밸브
+  const lobeShape = new THREE.Shape(); lobeShape.absarc(0,0,0.016,-Math.PI/2+0.75,Math.PI*1.5-0.75,false); lobeShape.lineTo(0,-0.025); lobeShape.closePath();
+  for (const [side,x,peak] of [['in',-0.035,90],['ex',0.035,630]]){
+    const shaft = cylZ(0.011,0.46,M.journal,16,'cam'); shaft.position.set(x,0.30,0); engine.add(shaft);
+    const spr = cylZ(0.034,0.01,M.steel,24,'cam'); spr.position.set(x,0.30,0.255); engine.add(spr); camSprockets.push(spr);
+    zc.forEach((z,i) => {
+      for (const dz of [-0.017,0.017]){
+        const lg = new THREE.ExtrudeGeometry(lobeShape,{depth:0.011,bevelEnabled:false,curveSegments:16}); lg.translate(0,0,-0.0055);
+        const lb = mesh(lg, M.lobe, 'cam'); lb.position.set(x,0.30,z+dz); engine.add(lb); lobes.push({ m:lb, i, peak });
+        const vg = new THREE.Group(); vg.position.set(x*0.63,0,z+dz);
+        const vh = mesh(new THREE.CylinderGeometry(0.0135,0.0135,0.003,20), M.steel, 'valve'); vh.position.y = 0.2165; vg.add(vh);
+        const stem = mesh(new THREE.CylinderGeometry(0.0028,0.0028,0.058,8), M.steel, 'valve'); stem.position.y = 0.245; vg.add(stem);
+        const bucket = mesh(new THREE.CylinderGeometry(0.011,0.011,0.012,16), M.steel, 'valve'); bucket.position.y = 0.278; vg.add(bucket);
+        const vs = helix(0.0085,0.034,5,0.0013,M.spring,'valve'); vs.position.y=0.238; vg.add(vs); vg.userData.spring = vs;
+        engine.add(vg); valves.push({ g:vg, i, side });
+      }
+    });
+  }
+  // 타이밍 체인
+  engine.add(tube([V3(0,0.025,0.255), V3(-0.045,0.12,0.255), V3(-0.06,0.30,0.255), V3(-0.035,0.335,0.255), V3(0.0,0.31,0.255), V3(0.035,0.335,0.255), V3(0.06,0.30,0.255), V3(0.045,0.12,0.255)], 0.004, M.iron, 'cam', 120, true));
+}
+
+/* ───────────── 오일 순환 ───────────── */
+const oilSys = new THREE.Group(); engine.add(oilSys);
+const routes = []; let particles, sludge, partData = [];
+const MAXP = 560, MAXS = 90;
+function buildOil(){
+  const zj = ENG.zj;
+  const main = [V3(0.0,-0.198,0.10), V3(0.0,-0.19,0.17), V3(0.01,-0.10,0.225), V3(0.02,-0.05,0.247), V3(0.07,-0.03,0.235), V3(0.15,-0.012,0.16), V3(0.20,-0.01,0.105), V3(0.14,0.0,0.07), V3(0.03,0.01,0.10), V3(-0.08,0.02,0.19)];
+  const pts = [];
+  for (const z of zj){ const p = [...main, V3(-0.09,0.02,(0.19+z)/2), V3(-0.09,0.02,z), V3(-0.04,0.008,z), V3(0,0,z), V3(0.01,-0.07,z+0.01), V3(0.0,-0.168,z*0.9)]; pts.push(p); }
+  for (const x of [-0.06, 0.06]){ pts.push([...main, V3(-0.11,0.10,0.20), V3(-0.11,0.24,0.205), V3(x,0.318,0.20), V3(x,0.318,0.0), V3(x,0.318,-0.19), V3(-0.12,0.26,-0.212), V3(-0.12,0.06,-0.212), V3(-0.08,-0.10,-0.20), V3(-0.03,-0.168,-0.16)]); }
+  for (const p of pts){ const c = new THREE.CatmullRomCurve3(p, false, 'centripetal'); routes.push({ c, len:c.getLength() }); oilSys.add(mesh(new THREE.TubeGeometry(c, 140, 0.006, 8), M.passage)); }
+  particles = new THREE.InstancedMesh(new THREE.SphereGeometry(0.0045,8,6), M.particle, MAXP); particles.frustumCulled = false; oilSys.add(particles);
+  for (let i=0;i<MAXP;i++) partData.push({ r:i % routes.length, u:Math.random() });
+  sludge = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(0.009,0), M.sludge, MAXS); sludge.frustumCulled = false; engine.add(sludge);
+  const d = new THREE.Object3D();
+  for (let i=0;i<MAXS;i++){
+    const k = Math.random();
+    if (k < 0.55) d.position.set((Math.random()-0.5)*0.24, -0.168+Math.random()*0.004, (Math.random()-0.5)*0.40);
+    else if (k < 0.8) d.position.set((Math.random()-0.5)*0.14, 0.318+(Math.random()-0.5)*0.01, (Math.random()-0.5)*0.40);
+    else d.position.set((Math.random()-0.5)*0.02, -0.20+Math.random()*0.01, 0.14+(Math.random()-0.5)*0.03);
+    d.rotation.set(Math.random()*3,Math.random()*3,Math.random()*3); const s = 0.6+Math.random()*1.1; d.scale.set(s,s*0.55,s); d.updateMatrix(); sludge.setMatrixAt(i, d.matrix);
+  }
+  sludge.count = 0; sludge.instanceMatrix.needsUpdate = true;
+}
+
+/* ───────────── 누유 표시 ───────────── */
+const leaks = [];
+function buildLeaks(){
+  for (const [k,p] of [['pan',V3(0.14,-0.08,0.0)],['plug',V3(0.06,-0.236,0.12)],['filter',V3(0.15,-0.01,0.10)],['seal',V3(-0.02,0.0,-0.245)]]){
+    const m = mesh(new THREE.SphereGeometry(0.014,16,10), M.leak); m.position.copy(p); engine.add(m); leaks.push({ k, m });
+  }
+}
+
+/* ───────────── 라벨 ───────────── */
+const tags = [];
+function addTag(text, group, getPos, cls=''){ const el = document.createElement('div'); el.className = 'tag '+cls; el.textContent = text; el.style.display='none'; $('#tags').appendChild(el); const t = { el, group, getPos }; tags.push(t); return t; }
+const eW = v => () => engine.localToWorld(v.clone());
+let tagGroup = '';
+function buildTags(){
+  addTag('피스톤', 'cut', () => pistons[1].getWorldPosition(new THREE.Vector3()).add(V3(0,0.03,0)));
+  addTag('커넥팅 로드', 'cut', () => rods[2].localToWorld(V3(0,0.07,0)));
+  addTag('크랭크샤프트', 'cut', eW(V3(0.02,-0.03,-0.172)));
+  addTag('캠샤프트', 'cut', eW(V3(0.035,0.32,-0.17)));
+  addTag('밸브', 'cut', eW(V3(0.022,0.25,0.11)));
+  addTag('점화 플러그', 'cut', eW(V3(0,0.27,-0.043)));
+  const op = [['오일팬',V3(0.0,-0.17,-0.06)],['오일펌프',V3(0.03,-0.03,0.255)],['오일필터',V3(0.23,0.02,0.10)],['메인 갤러리',V3(-0.09,0.025,0.02)],['크랭크·캠',V3(-0.06,0.32,0.0)],['다시 오일팬',V3(-0.08,-0.10,-0.20)]];
+  op.forEach(([t,v]) => addTag(t, 'oil', eW(v)));
+  addTag('오일팬 가스켓', 'leak', eW(V3(0.14,-0.08,0.0)), 'leak');
+  addTag('드레인 플러그', 'leak', eW(V3(0.06,-0.236,0.12)), 'leak');
+  addTag('오일필터 결합부', 'leak', eW(V3(0.15,-0.01,0.10)), 'leak');
+  addTag('크랭크 리어 씰', 'leak', eW(V3(-0.02,0.0,-0.245)), 'leak');
+  addTag('배기관', 'leak', () => car.localToWorld(V3(-0.4,0.18,0.0)));
+  addTag('서스펜션', 'leak', () => car.localToWorld(V3(AX-0.02,0.42,0.62)));
+  addTag('브레이크', 'leak', () => car.localToWorld(V3(AX-0.02,0.40,-0.74)));
+}
+const _v = new THREE.Vector3();
+function updateTags(){
+  const w = innerWidth, h = innerHeight;
+  for (const t of tags){
+    if (t.group !== tagGroup && !(tagGroup==='cutoil' && (t.group==='oil')) ){ t.el.style.display='none'; continue; }
+    _v.copy(t.getPos()).project(camera);
+    if (_v.z > 1 || _v.z < -1 || Math.abs(_v.x) > 1.1 || Math.abs(_v.y) > 1.1){ t.el.style.display='none'; continue; }
+    t.el.style.display='block'; t.el.style.left = ((_v.x+1)/2*w)+'px'; t.el.style.top = ((1-_v.y)/2*h)+'px';
+  }
+}
+
+/* ───────────── 상태·시점 ───────────── */
+const S = { view:'exterior', step:1, xray:false, cut:false, oil:false, leaks:false, km:0, rpm:750, rpmTarget:750, hood:0, hoodT:0, lift:0, liftT:0, bodyMode:'solid', wait:false, flowPhase:0 };
+const LIFT_H = 1.55;
+const VIEWS = {
+  exterior:{ pos:V3(5.7,1.85,3.6), tgt:V3(0,0.55,0), min:3, max:12, pmin:0.15, pmax:1.52, hood:0, lift:0, body:'solid', cut:false },
+  bay:     { pos:V3(4.0,2.45,1.9), tgt:V3(1.62,0.45,0.05), min:1.3, max:7, pmin:0.15, pmax:1.52, hood:1, lift:0, body:'solid', cut:false },
+  cut:     { pos:V3(2.62,0.92,0.98), tgt:V3(1.58,0.37,0.08), min:0.45, max:3.5, pmin:0.1, pmax:1.75, hood:1, lift:0, body:'hidden', cut:true },
+  under:   { pos:V3(3.3,0.62,0.95), tgt:V3(0.9,LIFT_H+0.17,0.0), min:1.2, max:7, pmin:1.62, pmax:2.85, hood:0, lift:1, body:'solid', cut:false },
+  interior:{ pos:V3(-0.14,1.13,-0.37), tgt:V3(-0.13,1.12,-0.37), min:0.005, max:0.02, pmin:0.2, pmax:2.9, hood:0, lift:0, body:'solid', cut:false, inside:true },
+};
+const tweens = [];
+function tween(dur, fn, done){ tweens.push({ t:0, dur, fn, done }); }
+const ease = t => t<.5 ? 4*t*t*t : 1-Math.pow(-2*t+2,3)/2;
+let camTween = null;
+function goView(name, opts={}){
+  const v = VIEWS[name]; S.view = name;
+  $$('#views button').forEach(b => b.classList.toggle('on', b.dataset.view===name));
+  S.hoodT = opts.hood ?? v.hood; S.liftT = v.lift; S.cut = v.cut;
+  setBody(v.body==='hidden' ? 'hidden' : (S.xray ? 'xray' : 'solid'));
+  covers.forEach(c => c.visible = !S.cut);
+  const liftY = v.lift ? LIFT_H : 0;
+  const tp = opts.pos ? opts.pos.clone() : v.pos.clone(), tt = opts.tgt ? opts.tgt.clone() : v.tgt.clone();
+  if (v.inside){ tt.copy(tp).add(V3(0.01,-0.002,0)); }
+  else if (!opts.pos && innerWidth/innerHeight < 1){ tp.sub(tt).multiplyScalar(1.9).add(tt); }
+  const fp = camera.position.clone(), ft = controls.target.clone();
+  controls.enabled = false; controls.minDistance = 0; controls.maxDistance = 100; controls.minPolarAngle = 0; controls.maxPolarAngle = Math.PI;
+  controls.enableZoom = !v.inside; controls.enablePan = !v.inside;
+  camTween = { t:0, dur: opts.instant ? 0.001 : 1.15, fp, ft, tp, tt, v };
+  updateTagGroup();
+}
+function finishCam(v){ controls.minDistance = v.min; controls.maxDistance = v.max; controls.minPolarAngle = v.pmin; controls.maxPolarAngle = v.pmax; controls.rotateSpeed = v.inside ? -0.35 : 0.8; controls.enabled = true; }
+function setBody(mode){
+  S.bodyMode = mode;
+  const vis = mode !== 'hidden';
+  body.visible = vis; bayExtras.visible = vis;
+  for (const m of BODY_MATS){
+    const x = mode === 'xray';
+    const wantT = x || m.userData.baseTransparent, op = x ? Math.min(0.13, m.userData.baseOpacity*0.2) : m.userData.baseOpacity;
+    if (m.transparent !== wantT){ m.transparent = wantT; m.needsUpdate = true; }
+    m.opacity = op; m.depthWrite = !x && !m.userData.baseTransparent;
+  }
+}
+function updateTagGroup(){
+  if (S.wait){ tagGroup = S.cut ? (S.oil ? 'oil' : 'cut') : ''; return; }
+  if (S.view==='under') tagGroup = 'leak';
+  else if (S.cut && S.oil) tagGroup = 'oil';
+  else if (S.cut && S.step===2) tagGroup = 'cut';
+  else tagGroup = '';
+  leaks.forEach(l => l.m.visible = S.view==='under');
+}
+function setOil(on){ S.oil = on; oilSys.visible = on; updateTagGroup(); }
+
+/* ───────────── 마모 시뮬레이션 ───────────── */
+function applyWear(km){
+  S.km = km;
+  const c = oilColorAt(km);
+  M.oil.color.copy(c); M.particle.color.copy(c); M.particle.emissive.copy(c); M.particle.emissiveIntensity = 0.35*(1-smooth(6000,14000,km))+0.05;
+  M.passage.color.copy(c); M.oil.opacity = 0.84 + 0.14*smooth(3000,12000,km);
+  sludge.count = Math.round(MAXS * smooth(6500,15000,km));
+  S.heat = smooth(8500,15000,km);
+  const st = stageOf(km);
+  $('#kmVal').textContent = fmt(km)+' km'; $('#stTitle').textContent = st.title; $('#stText').textContent = st.text;
+  $('#swatch').style.background = '#'+c.getHexString();
+  $('#km').value = km;
+  return st;
+}
+
+/* ───────────── 엔진 움직임 ───────────── */
+let crankDeg = 0;
+function liftCurve(c, start, dur){ for (const cc of [c, c-720, c+720]){ const u = (cc-start)/dur; if (u>=0 && u<=1) return Math.pow(Math.sin(Math.PI*u),1.4); } return 0; }
+function updateEngine(dt, t){
+  S.rpm += (S.rpmTarget - S.rpm) * Math.min(1, dt*3);
+  const rps = S.rpm/60/30;
+  crankDeg = (crankDeg + rps*360*dt) % 720;
+  const th = crankDeg*Math.PI/180, { r, L } = ENG;
+  crankGroup.rotation.z = -th;
+  pumpGear.rotation.z = th*1.2;
+  camSprockets.forEach(s => s.rotation.z = -th/2);
+  for (let i=0;i<4;i++){
+    const ph = th + ENG.phase[i], px = r*Math.sin(ph), py = r*Math.cos(ph);
+    const yp = py + Math.sqrt(L*L - px*px);
+    pistons[i].position.y = yp + 0.005;
+    rods[i].position.set(px, py, ENG.zc[i]); rods[i].rotation.z = Math.atan2(px, yp - py);
+    const c = ((crankDeg - ENG.off[i]) % 720 + 720) % 720;
+    const g = glows[i].material; g.opacity = (c >= 360 && c < 430) ? (1-(c-360)/70)*0.95 : 0;
+  }
+  for (const v of valves){
+    const c = ((crankDeg - ENG.off[v.i]) % 720 + 720) % 720;
+    const l = v.side==='in' ? liftCurve(c, -15, 215) : liftCurve(c, 525, 215);
+    v.g.position.y = -0.008*l; v.g.userData.spring.scale.y = 1 - 0.18*l;
+  }
+  for (const lb of lobes){ const c = ((crankDeg - ENG.off[lb.i]) % 720 + 720) % 720; lb.m.rotation.z = ((c - lb.peak)/2)*Math.PI/180; }
+  // 마찰 표시
+  const hk = (S.heat||0) * (S.oil || S.cut ? 1 : 0.6) * (0.65 + 0.35*Math.sin(t*7));
+  for (const m of HEAT_MATS){ m.emissive.setRGB(hk*1.0, hk*0.08, hk*0.02); m.emissiveIntensity = 1.4; }
+}
+const _d = new THREE.Object3D();
+function updateOil(dt){
+  if (!S.oil) return;
+  const flow = 0.085 * (0.55 + S.rpm/6000) * (1 - 0.7*smooth(5000,15000,S.km));
+  const n = particles.count;
+  for (let i=0;i<n;i++){
+    const p = partData[i], rt = routes[p.r];
+    const stuck = S.km > 9000 && (i % 9 === 0);
+    p.u += (stuck ? flow*0.05 : flow) * dt / rt.len;
+    if (p.u > 1){ p.u -= 1; p.r = (p.r + 3) % routes.length; }
+    rt.c.getPointAt(p.u, _d.position); _d.scale.setScalar(1); _d.updateMatrix(); particles.setMatrixAt(i, _d.matrix);
+  }
+  particles.instanceMatrix.needsUpdate = true;
+}
+
+/* ───────────── 엔진 소리 ───────────── */
+const audio = { ctx:null, on:false };
+function startSound(){
+  if (!audio.ctx){
+    const ctx = new (window.AudioContext || window.webkitAudioContext)(); audio.ctx = ctx;
+    const master = ctx.createGain(); master.gain.value = 0; master.connect(ctx.destination);
+    const lp = ctx.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value = 600; lp.Q.value = 0.8; lp.connect(master);
+    const o1 = ctx.createOscillator(); o1.type='sawtooth'; const g1 = ctx.createGain(); g1.gain.value = 0.5; o1.connect(g1).connect(lp);
+    const o2 = ctx.createOscillator(); o2.type='square'; const g2 = ctx.createGain(); g2.gain.value = 0.22; o2.connect(g2).connect(lp);
+    const o3 = ctx.createOscillator(); o3.type='sine'; const g3 = ctx.createGain(); g3.gain.value = 0.6; o3.connect(g3).connect(master);
+    const nb = ctx.createBuffer(1, ctx.sampleRate*2, ctx.sampleRate); const d = nb.getChannelData(0); for (let i=0;i<d.length;i++) d[i] = Math.random()*2-1;
+    const ns = ctx.createBufferSource(); ns.buffer = nb; ns.loop = true; const bp = ctx.createBiquadFilter(); bp.type='bandpass'; bp.Q.value = 0.9; const gn = ctx.createGain(); gn.gain.value = 0.12; ns.connect(bp).connect(gn).connect(lp);
+    [o1,o2,o3,ns].forEach(n => n.start());
+    Object.assign(audio, { master, lp, o1, o2, o3, bp, gn });
+  }
+  audio.ctx.resume(); audio.on = true; audio.master.gain.setTargetAtTime(0.16, audio.ctx.currentTime, 0.1);
+}
+function stopSound(){ if (audio.ctx){ audio.master.gain.setTargetAtTime(0, audio.ctx.currentTime, 0.08); } audio.on = false; }
+function updateSound(){
+  if (!audio.on) return;
+  const f = S.rpm/60*2, t = audio.ctx.currentTime;
+  audio.o1.frequency.setTargetAtTime(f, t, 0.05); audio.o2.frequency.setTargetAtTime(f/2, t, 0.05); audio.o3.frequency.setTargetAtTime(f/2, t, 0.05);
+  audio.lp.frequency.setTargetAtTime(380 + S.rpm*0.45, t, 0.08); audio.bp.frequency.setTargetAtTime(500 + S.rpm*0.6, t, 0.08);
+  audio.gn.gain.setTargetAtTime(0.10 + 0.25*smooth(9000,15000,S.km), t, 0.1);
+}
+
+/* ───────────── 화질 자동 조절 ───────────── */
+const Q = { level:1, auto:true, frames:0, acc:0, lastChange:0, good:0 };
+const isTouch = matchMedia('(pointer: coarse)').matches;
+function applyQuality(l){
+  Q.level = Math.max(0, Math.min(2, l));
+  renderer.setPixelRatio(Math.min(devicePixelRatio, [0.85, 1.4, 2][Q.level]));
+  renderer.setSize(innerWidth, innerHeight);
+  if (dirLight.castShadow !== (Q.level > 0)){ dirLight.castShadow = Q.level > 0; }
+  particles.count = [180, 360, MAXP][Q.level];
+  updateBadge();
+}
+function updateBadge(){ $('#badge').textContent = `${backendName} · 화질 ${['낮음','보통','높음'][Q.level]}${Q.auto?' (자동)':''}`; }
+function qualityTick(dt, now){
+  if (!Q.auto) return;
+  Q.frames++; Q.acc += dt;
+  if (Q.acc < 2) return;
+  const fps = Q.frames / Q.acc; Q.frames = 0; Q.acc = 0;
+  const target = isTouch ? 30 : 55;
+  if (now - Q.lastChange < 3) return;
+  if (fps < target*0.85 && Q.level > 0){ applyQuality(Q.level-1); Q.lastChange = now; Q.good = 0; }
+  else if (fps > (isTouch ? 58 : 59) && Q.level < 2){ if (++Q.good >= 3){ applyQuality(Q.level+1); Q.lastChange = now; Q.good = 0; } }
+  else Q.good = 0;
+}
+
+/* ───────────── 부품 선택 ───────────── */
+const ray = new THREE.Raycaster(); let downAt = null, selected = null;
+function shownChain(o){ while (o){ if (!o.visible) return false; o = o.parent; } return true; }
+function pick(e){
+  const r = canvas.getBoundingClientRect();
+  const p = V2(((e.clientX-r.left)/r.width)*2-1, -((e.clientY-r.top)/r.height)*2+1);
+  ray.setFromCamera(p, camera);
+  const hits = ray.intersectObject(car, true);
+  for (const h of hits){
+    let o = h.object; if (!shownChain(o)) continue;
+    if (o.isInstancedMesh) continue;
+    const mats = Array.isArray(o.material) ? o.material : [o.material];
+    if (mats.every(m => m.transparent && m.opacity < 0.3)) continue;
+    let part = null; while (o && !part){ part = o.userData.part; o = o.parent; }
+    if (part && PARTS[part]){ showPart(part); return; }
+  }
+}
+const hlMats = new Map();
+function highlight(part){
+  clearHighlight();
+  car.traverse(o => { if (o.isMesh && o.userData.part === part){ const orig = o.material; const mk = m => { const c = m.clone(); if (c.emissive){ c.emissive = new THREE.Color(0xf2b33d); c.emissiveIntensity = 0.55; } return c; }; o.material = Array.isArray(orig) ? orig.map(mk) : mk(orig); hlMats.set(o, orig); } });
+}
+function clearHighlight(){ hlMats.forEach((orig, o) => { const cur = o.material; o.material = orig; (Array.isArray(cur)?cur:[cur]).forEach(m => m.dispose()); }); hlMats.clear(); }
+function showPart(k){
+  const p = PARTS[k]; selected = k;
+  $('#pCat').textContent = p.cat; $('#pName').textContent = p.name; $('#pRole').textContent = p.role;
+  $('#pWhen').textContent = typeof p.when === 'function' ? p.when() : p.when; $('#pRisk').textContent = p.risk;
+  $('#partPanel').classList.remove('hidden'); highlight(k);
+}
+function hidePart(){ $('#partPanel').classList.add('hidden'); clearHighlight(); selected = null; }
+function focusPart(k){
+  const map = { engineOil:'cut', oilFilter:'cut', oilPump:'cut', oilPan:'under', drainPlug:'under', dipstick:'bay', piston:'cut', conrod:'cut', crank:'cut', cam:'cut', valve:'cut', sparkPlug:'cut', block:'bay', head:'bay', radiator:'bay', coolant:'bay', battery:'bay', airFilter:'bay', brakeFluid:'bay', transmission:'bay', exhaust:'under', suspension:'under', brake:'under', tire:'exterior' };
+  const v = map[k] || 'exterior'; if (S.view !== v) goView(v); showPart(k);
+}
+
+/* ───────────── 단계 ───────────── */
+let pathTimer = null;
+function setStep(n){
+  S.step = n; closeGrade();
+  $$('#steps button').forEach(b => b.classList.toggle('on', +b.dataset.step === n));
+  $$('#card [data-card]').forEach(c => c.classList.toggle('hidden', +c.dataset.card !== n));
+  clearInterval(pathTimer); $$('#oilPath span').forEach(s => s.classList.remove('on')); tags.forEach(t => t.el.classList.remove('on'));
+  if (n !== 4) applyWear(0);
+  if (n === 1){ setOil(false); goView('exterior'); }
+  if (n === 2){ setOil(false); goView('bay'); updateHoodBtn(); }
+  if (n === 3){ setOil(true); applyWear(0); goView('cut'); let k=0; const spans = $$('#oilPath span'); const oilTags = tags.filter(t => t.group==='oil');
+    const tick = () => { spans.forEach((s,i)=>s.classList.toggle('on', i===k)); oilTags.forEach((t,i)=>t.el.classList.toggle('on', i===k)); k=(k+1)%spans.length; }; tick(); pathTimer = setInterval(tick, 1600); }
+  if (n === 4){ setOil(true); goView('cut'); applyWear(+$('#km').value); }
+  if (n === 5){ setOil(false); if (S.view !== 'cut') goView('cut'); openGrade(); }
+  if (n === 6){ setOil(false); goView('under'); }
+  if (n === 7){ setOil(false); }
+  updateTagGroup();
+}
+function updateHoodBtn(){ $('#btnHood').textContent = S.hoodT > 0.5 ? '보닛 닫기' : '보닛 열기'; }
+
+/* ───────────── 오일 등급 비교 ───────────── */
+function gradeSVG(g, i){
+  const cold = g.cold, film = 4 + g.film/100*20, dur = (5.5 - g.cold/100*4.2).toFixed(2);
+  let dots = '';
+  for (let k=0;k<7;k++) dots += `<circle class="dot" cx="0" cy="${32+((k%3)-1)*5}" r="3.4" fill="${g.color}" style="animation-duration:${dur}s;animation-delay:-${(k*dur/7).toFixed(2)}s"/>`;
+  return `<svg viewBox="0 0 240 150" role="img" aria-label="${esc(g.name)} 그림">
+    <text x="10" y="16" fill="#9fb0bf" font-size="11">−20℃ 시동 때 흐름</text>
+    <rect x="8" y="22" width="224" height="20" rx="10" fill="#1d242c"/>${dots}
+    <text x="10" y="70" fill="#9fb0bf" font-size="11">120℃ 고속 주행 때 보호막</text>
+    <rect x="8" y="76" width="224" height="22" fill="#7f868e"/><rect x="8" y="${98}" width="224" height="${film.toFixed(1)}" fill="${g.color}" opacity=".9"/>
+    <rect x="8" y="${(98+film).toFixed(1)}" width="224" height="22" fill="#6b7279"/>
+    <text x="232" y="${(98+film/2+4).toFixed(1)}" fill="#fff" font-size="10.5" text-anchor="end">막 두께 ${g.film < 50 ? '얇음' : g.film < 85 ? '보통' : '두꺼움'}</text>
+  </svg>`;
+}
+function renderGrades(){
+  $('#gcols').innerHTML = GRADES.map((g,i) => `<div class="gcard ${g.best?'best':''}"><h3>${esc(g.name)}</h3><div class="eg">${esc(g.eg)}</div>${gradeSVG(g,i)}
+    ${[['저온 흐름(시동 보호)',g.cold],['고온 보호',g.hot],['보호막 유지',g.film]].map(([l,v])=>`<div class="bar"><label><span>${l}</span><span>${v}점 · 예시</span></label><div><i style="width:${v}%"></i></div></div>`).join('')}
+    <div class="bar"><label><span>권장 교환 주기</span><span>${g.kmTxt} · 예시</span></label><div><i style="width:${g.km/15000*100}%"></i></div></div></div>`).join('');
+}
+function openGrade(){ renderGrades(); $('#grade').classList.remove('hidden'); }
+function closeGrade(){ $('#grade').classList.add('hidden'); }
+
+/* ───────────── 가게 설정 화면 ───────────── */
+let logoTmp = '';
+function openSetup(){
+  $('#sName').value = shop.name; $('#sPhone').value = shop.phone; $('#sAddr').value = shop.address; $('#sHours').value = shop.hours;
+  $('#sKm').value = shop.intervalKm; $('#sMon').value = shop.intervalMonths; $('#sUrl').value = shop.publicUrl; $('#sQuality').value = shop.quality;
+  logoTmp = shop.logo; showLogoPrev(); $('#sLogo').value = '';
+  $('#setup').classList.remove('hidden');
+}
+function showLogoPrev(){ const i = $('#sLogoPrev'); if (logoTmp){ i.src = logoTmp; i.classList.remove('hidden'); $('#sLogoDel').classList.remove('hidden'); } else { i.classList.add('hidden'); $('#sLogoDel').classList.add('hidden'); } }
+$('#sLogo').addEventListener('change', e => {
+  const f = e.target.files[0]; if (!f) return;
+  const img = new Image(); const url = URL.createObjectURL(f);
+  img.onload = () => { const s = Math.min(1, 256/Math.max(img.width, img.height)); const c = document.createElement('canvas'); c.width = Math.round(img.width*s); c.height = Math.round(img.height*s); c.getContext('2d').drawImage(img,0,0,c.width,c.height); logoTmp = c.toDataURL('image/png'); if (logoTmp.length > 200000) logoTmp = c.toDataURL('image/jpeg', 0.85); URL.revokeObjectURL(url); showLogoPrev(); };
+  img.onerror = () => toast('이미지를 읽지 못했습니다.'); img.src = url;
+});
+$('#sLogoDel').onclick = () => { logoTmp = ''; showLogoPrev(); };
+$('#sSave').onclick = () => {
+  const name = $('#sName').value.trim(); if (!name){ toast('상호를 입력해 주세요.'); $('#sName').focus(); return; }
+  Object.assign(shop, { name, phone:$('#sPhone').value.trim(), address:$('#sAddr').value.trim(), hours:$('#sHours').value.trim(), logo:logoTmp,
+    intervalKm: Math.max(1000, Math.min(30000, +$('#sKm').value || 7500)), intervalMonths: Math.max(1, Math.min(24, +$('#sMon').value || 6)),
+    publicUrl:$('#sUrl').value.trim(), quality:$('#sQuality').value, done:true });
+  saveShop(); viewShop = shop; renderBrand(); $('#setup').classList.add('hidden'); applyQualitySetting(); toast('가게 정보를 저장했습니다.');
+};
+$('#sLater').onclick = () => { shop.done = true; saveShop(); $('#setup').classList.add('hidden'); };
+function applyQualitySetting(){ if (!renderer) return; if (shop.quality === 'auto'){ Q.auto = true; updateBadge(); } else { Q.auto = false; applyQuality(+shop.quality); } }
+
+/* ───────────── 결과지 ───────────── */
+let draft = loadJSON(DRAFT_KEY, { model:'현대 아반떼 (CN7) 1.6 가솔린', plate:'', km:'', cust:'', items:{}, works:[], monthly:1200, interval:null, memo:'' });
+const prices = loadJSON(PRICE_KEY, {});
+const saveDraft = () => { try { sessionStorage.setItem(DRAFT_KEY, JSON.stringify(draft)); localStorage.setItem(DRAFT_KEY, JSON.stringify(draft)); } catch {} };
+function openEditor(){
+  $('#eModel').value = draft.model; $('#ePlate').value = draft.plate; $('#eKm').value = draft.km; $('#eCust').value = draft.cust;
+  $('#eMonthly').value = draft.monthly || 1200; $('#eInterval').value = draft.interval || shop.intervalKm; $('#eMemo').value = draft.memo;
+  $('#eItems').innerHTML = CHECK_ITEMS.map(n => `<div class="item"><b>${esc(n)}</b><div class="seg3" data-item="${esc(n)}">${STATE_TXT.map((t,i)=>`<button class="s${i} ${draft.items[n]===i?'on':''}" data-s="${i}">${t}</button>`).join('')}</div></div>`).join('');
+  $('#eQuick').innerHTML = QUICK_WORKS.map(w => `<button data-w="${esc(w)}">+ ${esc(w)}</button>`).join('');
+  renderWorks(); $('#sheetEd').classList.remove('hidden');
+}
+function renderWorks(){
+  $('#eWorks').innerHTML = draft.works.map((w,i) => `<div class="wrow"><input data-i="${i}" data-k="name" value="${esc(w.name)}" placeholder="작업 이름"><input data-i="${i}" data-k="price" type="number" min="0" step="1000" value="${w.price ?? ''}" placeholder="예상 비용(원)"><button data-del="${i}" aria-label="삭제">✕</button></div>`).join('');
+  $('#eTotal').textContent = `합계 ${fmt(draft.works.reduce((a,w)=>a+(+w.price||0),0))}원 (예상)`;
+}
+$('#eItems').addEventListener('click', e => { const b = e.target.closest('button[data-s]'); if (!b) return; const n = b.parentElement.dataset.item, s = +b.dataset.s; draft.items[n] = draft.items[n]===s ? undefined : s; b.parentElement.querySelectorAll('button').forEach(x => x.classList.toggle('on', +x.dataset.s === draft.items[n])); saveDraft(); });
+$('#eQuick').addEventListener('click', e => { const b = e.target.closest('button[data-w]'); if (!b) return; const n = b.dataset.w; draft.works.push({ name:n, price: prices[n] ?? '' }); renderWorks(); saveDraft(); });
+$('#eAddWork').onclick = () => { draft.works.push({ name:'', price:'' }); renderWorks(); saveDraft(); };
+$('#eWorks').addEventListener('input', e => { const i = e.target.dataset.i; if (i==null) return; const w = draft.works[i]; w[e.target.dataset.k] = e.target.value; if (w.name && w.price !== '') prices[w.name] = +w.price; try { localStorage.setItem(PRICE_KEY, JSON.stringify(prices)); } catch {} $('#eTotal').textContent = `합계 ${fmt(draft.works.reduce((a,w)=>a+(+w.price||0),0))}원 (예상)`; saveDraft(); });
+$('#eWorks').addEventListener('click', e => { const b = e.target.closest('[data-del]'); if (!b) return; draft.works.splice(+b.dataset.del,1); renderWorks(); saveDraft(); });
+for (const [id,k] of [['#eModel','model'],['#ePlate','plate'],['#eKm','km'],['#eCust','cust'],['#eMonthly','monthly'],['#eInterval','interval'],['#eMemo','memo']]) $(id).addEventListener('input', e => { draft[k] = e.target.value; saveDraft(); });
+$('#edNew').onclick = () => { draft = { model:'현대 아반떼 (CN7) 1.6 가솔린', plate:'', km:'', cust:'', items:{}, works:[], monthly:1200, interval:null, memo:'' }; saveDraft(); openEditor(); };
+$('#edClose').onclick = () => $('#sheetEd').classList.add('hidden');
+
+function nextChange(km, interval, monthly, months){
+  const today = new Date();
+  const mByKm = monthly > 0 ? interval / monthly : months;
+  const m = Math.min(months, mByKm);
+  const d = new Date(today.getTime() + m * 30.44 * 86400000);
+  return { km: km ? (+km + +interval) : null, date: d.toISOString().slice(0,10) };
+}
+function buildResult(){
+  const interval = +draft.interval || shop.intervalKm;
+  const nx = nextChange(draft.km, interval, +draft.monthly||1200, shop.intervalMonths);
+  return { v:1, s:{ n:shop.name||'우리 정비소', p:shop.phone, a:shop.address, h:shop.hours }, c:{ m:draft.model, no:draft.plate, km:draft.km, cu:draft.cust },
+    d:new Date().toISOString().slice(0,10), it:CHECK_ITEMS.filter(n => draft.items[n] != null).map(n => [n, draft.items[n]]),
+    w:draft.works.filter(w => w.name).map(w => [w.name, w.price===''?null:+w.price]), nx:{ km:nx.km, d:nx.date, iv:interval, mo:shop.intervalMonths }, memo:draft.memo };
+}
+function paperHTML(R, logo){
+  const total = R.w.reduce((a,w)=>a+(w[1]||0),0);
+  const dt = s => s ? s.replace(/-/g,'.') : '';
+  return `<div class="ph">${logo?`<img src="${logo}" alt="">`:''}<div style="flex:1"><h1>${esc(R.s.n)}</h1><small>${[R.s.p&&('☎ '+esc(R.s.p)), esc(R.s.a), R.s.h&&('영업 '+esc(R.s.h))].filter(Boolean).join('<br>')}</small></div><div style="text-align:right"><b>엔진·오일 점검 결과</b><small>점검일 ${dt(R.d)}</small></div></div>
+  <h4>차량</h4><table><tr><th>차종</th><td>${esc(R.c.m)}</td><th>차량 번호</th><td>${esc(R.c.no)||'-'}</td></tr><tr><th>주행거리</th><td>${R.c.km?fmt(R.c.km)+' km':'-'}</td><th>고객</th><td>${R.c.cu?esc(R.c.cu)+' 님':'-'}</td></tr></table>
+  <h4>점검 결과</h4>${R.it.length?`<div class="igrid">${R.it.map(([n,s])=>`<div><span>${esc(n)}</span><span class="pill p${s}">${STATE_TXT[s]}</span></div>`).join('')}</div>`:'<p style="color:#777;margin:4px 0">선택한 점검 항목이 없습니다.</p>'}
+  <h4>권장 작업</h4>${R.w.length?`<table><tr><th>작업</th><th class="r">예상 비용</th></tr>${R.w.map(([n,p])=>`<tr><td>${esc(n)}</td><td class="r">${p==null?'상담':fmt(p)+'원'}</td></tr>`).join('')}<tr><td><b>합계 (예상)</b></td><td class="r"><b>${fmt(total)}원</b></td></tr></table>`:'<p style="color:#777;margin:4px 0">권장 작업이 없습니다.</p>'}
+  <div class="next">🛢️ <b>다음 엔진오일 교환 예상</b><br>${R.nx.km?`<b>${fmt(R.nx.km)} km</b> 또는 `:''}<b>${dt(R.nx.d)}</b> 중 먼저 오는 때 <span style="color:#7a5200;font-size:13px">(주기 ${fmt(R.nx.iv)}km · ${R.nx.mo}개월 기준)</span></div>
+  ${R.memo?`<h4>정비사 메모</h4><p style="white-space:pre-wrap;margin:4px 0">${esc(R.memo)}</p>`:''}
+  <div class="qrbox"><div class="qr" id="qr"></div><div style="font-size:13.5px;color:#444;line-height:1.6"><b>휴대폰으로 결과지 받기</b><br>카메라로 QR 코드를 비추면 이 결과지가 열립니다.<br>링크에는 결과지 내용이 담기며, 서버에는 저장하지 않습니다.<br><span style="color:#888">예상 비용은 실제 작업 시 달라질 수 있습니다.</span></div></div>`;
+}
+const b64u = { enc: u8 => { let s=''; u8.forEach(b => s += String.fromCharCode(b)); return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''); },
+  dec: s => { s = s.replace(/-/g,'+').replace(/_/g,'/'); while (s.length%4) s+='='; const b = atob(s); return Uint8Array.from(b, c => c.charCodeAt(0)); } };
+async function encodeResult(obj){ const bytes = new TextEncoder().encode(JSON.stringify(obj)); if (!window.CompressionStream) return 'j'+b64u.enc(bytes); const buf = await new Response(new Blob([bytes]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer(); return 'z'+b64u.enc(new Uint8Array(buf)); }
+async function decodeResult(s){ const kind = s[0], u8 = b64u.dec(s.slice(1)); let bytes = u8; if (kind === 'z'){ bytes = new Uint8Array(await new Response(new Blob([u8]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer()); } return JSON.parse(new TextDecoder().decode(bytes)); }
+function baseUrl(){
+  if (location.protocol.startsWith('http')) return location.origin + location.pathname;
+  return shop.publicUrl || DEFAULT_PUBLIC_URL || location.href.split('#')[0];
+}
+let currentLink = '';
+async function showSheet(R, customer=false, logo=''){
+  $('#paper').innerHTML = paperHTML(R, logo);
+  $('#shareArea').classList.toggle('hidden', customer); $('#custArea').classList.toggle('hidden', !customer);
+  $('#sheetView').classList.remove('hidden'); $('#sheetView').scrollTop = 0;
+  if (customer){ if (R.s.p){ $('#cTel').href = 'tel:'+R.s.p.replace(/[^0-9+]/g,''); $('#cTel').classList.remove('hidden'); } }
+  const code = await encodeResult(R);
+  currentLink = baseUrl() + '#r=' + code;
+  const warn = $('#linkWarn');
+  if (!/^https?:/.test(currentLink)){ warn.innerHTML = '지금은 컴퓨터의 파일로 열려 있어 고객 휴대폰에서 이 링크가 열리지 않습니다. 공개 주소(예: Vercel)에서 열거나 <b>⚙︎ 가게 설정 → 결과지 링크 주소</b>를 입력해 주세요.'; warn.classList.remove('hidden'); }
+  else warn.classList.add('hidden');
+  try {
+    const { default: qrcode } = await import('qrcode-generator');
+    const qr = qrcode(0, 'L'); qr.addData(currentLink); qr.make();
+    $('#qr').innerHTML = qr.createSvgTag({ cellSize:4, margin:2, scalable:true });
+  } catch (e){ console.warn(e); $('#qr').innerHTML = '<div style="font-size:12px;color:#888;padding:10px">QR 코드를 만들지 못했습니다. 링크 복사를 이용해 주세요.</div>'; }
+}
+$('#edMake').onclick = async () => { $('#sheetEd').classList.add('hidden'); await showSheet(buildResult(), false, shop.logo); };
+$('#svEdit').onclick = () => { $('#sheetView').classList.add('hidden'); openEditor(); };
+$('#svClose').onclick = () => $('#sheetView').classList.add('hidden');
+$('#svPrint').onclick = () => window.print();
+$('#svCopy').onclick = async () => {
+  try { await navigator.clipboard.writeText(currentLink); toast('링크를 복사했습니다. 카카오톡에 붙여 넣어 보내세요.'); }
+  catch { const ta = document.createElement('textarea'); ta.value = currentLink; document.body.appendChild(ta); ta.select(); const ok = document.execCommand('copy'); ta.remove(); toast(ok ? '링크를 복사했습니다.' : '복사하지 못했습니다.'); }
+};
+$('#svShare').onclick = async () => {
+  if (navigator.share){ try { await navigator.share({ title:(shop.name||'정비소')+' 점검 결과지', text:'엔진·오일 점검 결과지입니다.', url:currentLink }); } catch {} }
+  else $('#svCopy').click();
+};
+$('#c3d').onclick = () => { $('#sheetView').classList.add('hidden'); ensure3D(); };
+
+/* ───────────── 대기실 모드 ───────────── */
+const W = { i:0, t:0, scenes:null, lock:null, exitT:null };
+function waitScenes(){ return [
+  { d:14, cap:'엔진 속 — 피스톤이 1분에 수천 번 오르내립니다', enter(){ setOil(false); applyWear(0); if (S.view !== 'cut') goView('cut'); }, upd(t){ S.rpmTarget = 1600 + 1300*Math.sin(t*0.45); } },
+  { d:14, cap:'오일 순환 — 오일팬 → 펌프 → 필터 → 엔진 곳곳 → 다시 오일팬', enter(){ setOil(true); applyWear(0); S.rpmTarget = 1500; } },
+  { d:17, cap:'', enter(){ setOil(true); S.rpmTarget = 1800; }, upd(t){ const km = Math.min(15000, Math.round(t/14*15000/250)*250); const st = applyWear(km); $('#waitCap').textContent = `교환을 미루면? ${fmt(km)}km — ${st.text}`; } },
+  { d:14, cap:'오일 등급에 따라 보호 성능이 달라집니다 (수치는 예시)', enter(){ setOil(false); applyWear(0); openGrade(); }, exit(){ closeGrade(); } },
+  { d:10, cap:'', enter(){ showWaitShop(true); }, exit(){ showWaitShop(false); } },
+]; }
+function showWaitShop(on){
+  const s = viewShop; $('#waitShop').classList.toggle('hidden', !on); $('#waitCap').classList.toggle('hidden', on);
+  $('#wsName').textContent = s.name || '우리 정비소'; $('#wsPhone').textContent = s.phone ? '☎ '+s.phone : ''; $('#wsAddr').textContent = s.address || ''; $('#wsHours').textContent = s.hours ? '영업시간 '+s.hours : '';
+  const l = $('#wsLogo'); if (s.logo){ l.src = s.logo; l.classList.remove('hidden'); } else l.classList.add('hidden');
+}
+async function startWait(){
+  hidePart(); closeGrade();
+  S.wait = true; document.body.classList.add('wait'); $('#waitOv').classList.remove('hidden');
+  const s = viewShop; $('#wName').textContent = s.name || '우리 정비소'; const l = $('#wLogo'); if (s.logo){ l.src = s.logo; l.classList.remove('hidden'); } else l.classList.add('hidden');
+  try { await document.documentElement.requestFullscreen?.(); } catch {}
+  try { W.lock = await navigator.wakeLock?.request('screen'); } catch {}
+  W.scenes = waitScenes(); W.i = -1; W.T = 0; nextWait();
+  controls.enabled = false;
+}
+function nextWait(){
+  const cur = W.scenes[W.i]; cur?.exit?.();
+  W.i = (W.i + 1) % W.scenes.length; W.t = 0;
+  const sc = W.scenes[W.i]; sc.enter(); if (sc.cap) $('#waitCap').textContent = sc.cap;
+  $$('#waitDots i').forEach((d,i) => d.classList.toggle('on', i===W.i));
+  updateTagGroup();
+}
+function stopWait(){
+  if (!S.wait) return;
+  W.scenes[W.i]?.exit?.(); S.wait = false; document.body.classList.remove('wait'); $('#waitOv').classList.add('hidden'); $('#waitExit').classList.add('hidden');
+  controls.enabled = true; showWaitShop(false); S.rpmTarget = +$('#rpm').value;
+  try { W.lock?.release(); } catch {} W.lock = null;
+  if (document.fullscreenElement) document.exitFullscreen?.().catch(()=>{});
+  setStep(S.step);
+}
+$('#waitOv').addEventListener('pointerdown', e => { if (e.target.id === 'waitExit') return; $('#waitExit').classList.remove('hidden'); clearTimeout(W.exitT); W.exitT = setTimeout(() => $('#waitExit').classList.add('hidden'), 4000); });
+$('#waitExit').onclick = stopWait;
+addEventListener('keydown', e => { if (e.key === 'Escape'){ if (S.wait) stopWait(); else { hidePart(); closeGrade(); } } });
+document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && S.wait && W.wasFull) stopWait(); W.wasFull = !!document.fullscreenElement; });
+
+/* ───────────── 버튼 연결 ───────────── */
+$$('#views button').forEach(b => b.onclick = () => { hidePart(); closeGrade(); goView(b.dataset.view); if (S.view !== 'cut' && S.oil) setOil(false); });
+$$('#steps button').forEach(b => b.onclick = () => { hidePart(); setStep(+b.dataset.step); });
+$('#btnXray').onclick = () => { S.xray = !S.xray; $('#btnXray').classList.toggle('on', S.xray); $('#btnXray').textContent = S.xray ? 'X-ray 끄기' : 'X-ray 켜기'; if (S.bodyMode !== 'hidden') setBody(S.xray ? 'xray' : 'solid'); };
+$('#btnSpec').onclick = () => $('#specModal').classList.remove('hidden');
+$('#specClose').onclick = () => $('#specModal').classList.add('hidden');
+$('#btnHood').onclick = () => { if (S.view === 'cut'){ goView('bay', { hood:0 }); } else if (S.view === 'bay' || S.view === 'exterior'){ if (S.hoodT > 0.5){ S.hoodT = 0; } else { goView('bay'); } } else { goView('bay'); } updateHoodBtn(); };
+$('#btnCut').onclick = () => goView('cut');
+$('#btnSound').onclick = () => { if (audio.on){ stopSound(); $('#btnSound').textContent = '🔈 소리 켜기'; $('#btnSound').classList.remove('on'); } else { startSound(); $('#btnSound').textContent = '🔊 소리 끄기'; $('#btnSound').classList.add('on'); } };
+$('#rpm').addEventListener('input', e => { S.rpmTarget = +e.target.value; $('#rpmVal').textContent = fmt(e.target.value)+' rpm'; });
+$('#km').addEventListener('input', e => applyWear(+e.target.value));
+$('#btnGrade').onclick = openGrade;
+$('#gradeClose').onclick = closeGrade;
+$('#partClose').onclick = hidePart;
+$('#btnSettings').onclick = openSetup;
+$('#btnSheet').onclick = openEditor;
+$('#btnWait').onclick = startWait;
+$$('[data-focus]').forEach(b => b.onclick = () => {
+  const k = b.dataset.focus; if (S.view !== 'under') goView('under');
+  const ly = LIFT_H; const P = { pan:V3(0.06,-0.15,0.0), plug:V3(0.06,-0.23,0.12), filter:V3(0.19,-0.01,0.10), seal:V3(-0.02,0.0,-0.24) }[k];
+  if (!P){ goView('under'); return; }
+  const w = P.clone().add(EP).add(V3(0,ly,0));
+  goView('under', { pos:w.clone().add(V3(0.75,-0.75,0.55)), tgt:w });
+  setTimeout(() => showPart(k==='plug'?'drainPlug':k==='filter'?'oilFilter':'oilPan'), 600);
+});
+$('#partChips').innerHTML = PART_ORDER.map(k => `<button data-part="${k}">${esc(PARTS[k].name.replace(/\(.*\)/,''))}</button>`).join('');
+$('#partChips').addEventListener('click', e => { const b = e.target.closest('[data-part]'); if (b) focusPart(b.dataset.part); });
+canvas.addEventListener('pointerdown', e => { downAt = [e.clientX, e.clientY, performance.now()]; if (S.wait){ $('#waitExit').classList.remove('hidden'); } });
+canvas.addEventListener('pointerup', e => { if (!downAt) return; const d = Math.hypot(e.clientX-downAt[0], e.clientY-downAt[1]); if (d < 9 && performance.now()-downAt[2] < 600 && !S.wait) pick(e); downAt = null; });
+addEventListener('resize', () => { camera.aspect = innerWidth/innerHeight; camera.updateProjectionMatrix(); renderer?.setSize(innerWidth, innerHeight); });
+
+/* ───────────── 루프 ───────────── */
+const timer = new THREE.Timer();
+let first = true;
+function loop(){
+  timer.update(); const dt = Math.min(0.05, timer.getDelta()), t = timer.getElapsed();
+  for (let i=tweens.length-1;i>=0;i--){ const tw = tweens[i]; tw.t += dt; const u = Math.min(1, tw.t/tw.dur); tw.fn(ease(u)); if (u>=1){ tweens.splice(i,1); tw.done?.(); } }
+  if (camTween){ const c = camTween; c.t += dt; const u = ease(Math.min(1, c.t/c.dur)); camera.position.lerpVectors(c.fp, c.tp, u); controls.target.lerpVectors(c.ft, c.tt, u); camera.lookAt(controls.target); if (c.t >= c.dur){ finishCam(c.v); if (S.wait) controls.enabled = false; camTween = null; } }
+  S.hood += (S.hoodT - S.hood) * Math.min(1, dt*3.2); hoodPivot.rotation.z = S.hood * 1.02;
+  S.lift += (S.liftT - S.lift) * Math.min(1, dt*2.2); car.position.y = S.lift * LIFT_H; liftArms.position.y = car.position.y;
+  for (const l of leaks) l.m.scale.setScalar(1 + 0.35*Math.sin(t*5));
+  if (S.wait && W.scenes){ W.t += dt; if (!camTween) W.T += dt; const sc = W.scenes[W.i]; sc.upd?.(W.t); if (W.t >= sc.d) nextWait(); }
+  updateEngine(dt, t); updateOil(dt); updateSound();
+  if (S.wait && !camTween){ const v = VIEWS[S.view]; const off = v.pos.clone().sub(v.tgt); if (innerWidth/innerHeight < 1) off.multiplyScalar(1.9); off.applyAxisAngle(V3(0,1,0), 0.32*Math.min(1, W.T/5)*Math.sin(W.T*0.25)); camera.position.copy(v.tgt).add(off); controls.target.copy(v.tgt); camera.lookAt(v.tgt); }
+  else if (!camTween) controls.update(dt);
+  renderer.render(scene, camera);
+  updateTags();
+  qualityTick(dt, t);
+  if (first){ first = false; window.__firstFrameMs = Math.round(performance.now()); $('#loader').style.opacity = 0; setTimeout(() => $('#loader').remove(), 600); }
+}
+
+/* ───────────── 시작 ───────────── */
+let started = false;
+async function ensure3D(){
+  if (started) return; started = true;
+  renderer = await makeRenderer();
+  controls = new OrbitControls(camera, canvas); controls.enableDamping = true; controls.dampingFactor = 0.08; controls.target.set(0,0.6,0);
+  controls.touches = { ONE: THREE.TOUCH.ROTATE, TWO: THREE.TOUCH.DOLLY_PAN };
+  buildGarage(); buildLiftArms(); buildBody(); buildChassis(); buildEngine(); buildOil(); buildLeaks(); buildTags();
+  car.traverse(o => { if (o.isMesh && !o.material.transparent){ o.castShadow = true; o.receiveShadow = true; } });
+  try { const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture; scene.environmentIntensity = 0.85; }
+  catch (e){ console.warn('환경 반사 생성 실패', e); }
+  oilSys.visible = false; leaks.forEach(l => l.m.visible = false);
+  Q.level = (isTouch && Math.min(innerWidth, innerHeight) < 600) ? 0 : (backendName === 'WebGPU' && !isTouch ? 2 : 1);
+  applyQuality(Q.level); applyQualitySetting(); applyWear(0);
+  goView('exterior', { instant:true });
+  window.__app = { waitGo:i => { W.i = i-1; nextWait(); }, link:() => currentLink, S, Q, goView, setStep, applyWear, startWait, stopWait, get backend(){ return backendName; }, renderer };
+  renderer.setAnimationLoop(loop);
+}
+
+async function boot(){
+  renderBrand();
+  const h = location.hash;
+  if (h.startsWith('#r=')){
+    document.body.classList.add('customer');
+    try {
+      const R = await decodeResult(h.slice(3));
+      viewShop = { ...defaultShop, name:R.s.n, phone:R.s.p, address:R.s.a, hours:R.s.h };
+      renderBrand(); await showSheet(R, true, '');
+    } catch (e){ console.warn(e); toast('결과지 링크를 읽지 못했습니다.'); ensure3D(); }
+    return;
+  }
+  if (!shop.done) openSetup();
+  ensure3D().catch(e => { console.error(e); $('#loader').innerHTML = '<div>이 브라우저에서는 3D 화면을 열 수 없습니다. 최신 Chrome·Edge·Safari를 사용해 주세요.</div>'; });
+}
+boot();
+</script>
+</body>
+</html>
